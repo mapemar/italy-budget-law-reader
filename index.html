@@ -475,9 +475,9 @@ function factsOf(m){
   out.push(sizeFact(m));
   out.push(d?fact('Timing',esc(DEFV[d.value]||d.value),esc(d.short_en||''),why('Full reasoning',esc(d.rationale||'')+(d.evidence?'<br>'+esc(d.evidence):''))):fact('Timing',nc));
   if(c){const cn=x=>{const k=IDX.csr.get(x&&x.csr);return k?'CSR '+k.number:''};
-    out.push(fact('2026 CSRs','<span class="pill">'+esc(cn(c.primary)+' · '+(ALN[c.value]||c.value))+'</span>',esc(c.short_en||''),
+    out.push(fact('CSR link','<span class="pill">'+esc(cn(c.primary)+' · '+(ALN[c.value]||c.value))+'</span>',esc(c.short_en||''),
       why('Full reasoning','<b>Main:</b> '+esc(csrL(c.primary))+((c.secondary||[]).length?'<br><b>Also:</b> '+esc(c.secondary.map(csrL).join('; ')):'')+'<br>'+esc(c.rationale||'')+'<br><i>'+esc(REF.csr_alignment_note||'')+'</i>')))}
-  else out.push(fact('2026 CSRs',nc));
+  else out.push(fact('CSR link',nc));
   if(r)out.push(fact('Relevance','<span class="lvl-'+esc(r.value)+'">'+esc(r.value)+'</span>',esc(r.short_en||''),why('Full reasoning',esc(r.rationale||''))));
   if(false)out.push(fact(REF.low_priority.label,l.value?'Flagged':'Not flagged',esc(l.short_en||(l.criteria||[]).map(x=>(IDX.lp.get(x)||{}).label||x).join('; ')),why('Full reasoning',esc(l.rationale||''))));
   if(p)out.push(fact('Profile',esc(effL(p.effect_type)),esc([p.duration&&(IDX.dur.get(p.duration)||{}).label_en,(p.beneficiaries||[]).map(b=>(IDX.ben.get(b)||{}).label_en||b).join(', ')].filter(Boolean).join(' · ')),why('Full reasoning',esc(p.rationale||''))));
@@ -603,7 +603,7 @@ function vMeasures(ms){
     return '<tr class="clk'+(sel&&sel.id===m.id?' on':'')+'" data-mea="'+esc(m.id)+'"><td class="mono small">'+esc(m.id)+'</td><td><b class="mt">'+esc(m.title_en)+'</b>'+(m.brief_en?'<div class="small muted">'+esc(m.brief_en)+'</div>':'')+'</td>'+
       YEARS.map(y=>cell(rows.length?netOf(rows,'IN',y):null)).join('')+'<td class="small">'+esc(sizeOf(m).label)+'</td><td class="small">'+csrCell(m)+'</td><td class="small">'+(d?(d.value==='no'?'Lasting':'<span class="flag">'+(d.value==='yes'?'Shift in time':'Partly a shift')+'</span>'):'<span class="muted">–</span>')+'</td></tr>'};
   const body=order.map(k=>'<tr class="grp"><td colspan="'+(6+YEARS.length)+'">'+esc(k==='_none'?'Thematic area not yet classified':areaN(k))+' <span class="muted">('+groups.get(k).length+')</span></td></tr>'+groups.get(k).map(row).join('')).join('');
-  return (sel?measureDetail(sel):'')+'<section class="panel sec"><h3>Measures</h3><div class="tscroll"><table class="mlist"><thead><tr><th>ID</th><th>Measure</th>'+YEARS.map(y=>'<th class="num">'+esc(y)+'</th>').join('')+'<th>Size</th><th>2026 CSRs</th><th>Timing</th></tr></thead><tbody>'+(body||'<tr><td colspan="8" class="muted">No measure matches the current filters.</td></tr>')+'</tbody></table></div><p class="cap">Years: effect on net borrowing, € million (+ = lower deficit). Click a measure to open its fiche.</p></section>';
+  return (sel?measureDetail(sel):'')+'<section class="panel sec"><h3>Measures</h3><div class="tscroll"><table class="mlist"><thead><tr><th>ID</th><th>Measure</th>'+YEARS.map(y=>'<th class="num">'+esc(y)+'</th>').join('')+'<th>Size</th><th>CSR link</th><th>Timing</th></tr></thead><tbody>'+(body||'<tr><td colspan="8" class="muted">No measure matches the current filters.</td></tr>')+'</tbody></table></div><p class="cap">Years: effect on net borrowing, € million (+ = lower deficit). Click a measure to open its fiche.</p></section>';
 }
 
 /* Summary */
@@ -649,19 +649,18 @@ function vSummary(ms){
   /* main measures: top 10 by size */
   const top=[...ms].filter(m=>sizeOf(m).metric!=null).sort((a,c)=>sizeOf(c).metric-sizeOf(a).metric).slice(0,10);
   const cell=v=>v==null?'<td class="num blank">—</td>':'<td class="num">'+fm(v)+'</td>';
-  const topT=top.length?'<div class="tscroll"><table class="mlist"><thead><tr><th class="num">#</th><th>Measure</th><th>Thematic area</th><th class="num">Revenue</th><th class="num">Expenditure</th><th class="num">Balance</th><th>Size</th><th>2026 CSRs</th></tr></thead><tbody>'+
+  const topT=top.length?'<div class="tscroll"><table class="mlist"><thead><tr><th class="num">#</th><th>Measure</th><th>Thematic area</th><th class="num">Revenue</th><th class="num">Expenditure</th><th class="num">Balance</th><th>Size</th><th>CSR link</th></tr></thead><tbody>'+
     top.map((m,i)=>{const rr=liveRows(m),t=live(m.thematic),re=sideSum(rr,b,y,'E'),ex=sideSum(rr,b,y,'S');
       return '<tr class="clk" data-mea="'+esc(m.id)+'"><td class="num">'+(i+1)+'</td><td><b class="mt">'+esc(m.title_en)+'</b> <span class="mono small muted">'+esc(m.id)+'</span></td><td class="small">'+(t?esc(areaN(t.primary)):'<span class="muted">–</span>')+'</td>'+cell(re)+cell(ex)+cell(netOf(rr,b,y))+'<td class="small">'+esc(sizeOf(m).label)+'</td><td class="small">'+csrCell(m)+'</td></tr>'}).join('')+
     '</tbody></table></div><p class="cap">Ranked by size (largest yearly amount over 2027–2029). Revenue, expenditure and balance: '+esc(y)+', '+esc(b)+', € million; balance + = lower deficit. Measures analysed so far: '+ms.length+'.</p>':'<p class="small muted">No measure under the current filters.</p>';
   const recs=REF.csr_framework.recommendations||[];
-  const byArea=aggregate(ms,areaKey),byCsr=aggregate(ms,csrKey),byMin=aggregate(ms,minKey);
+  const byArea=aggregate(ms,areaKey),byMin=aggregate(ms,minKey);
   const o=D.orientation;
   return '<section class="panel"><div class="sumhead"><h2>Overview of the budget package</h2>'+sel('data-yr',YEARS,y,'Year')+sel('data-bal',BAL,b,'Balance')+'<span class="small muted">'+esc(balL(b))+'</span></div>'+
     '<div class="sec"><h3>Overall orientation of the package</h3><p class="small muted">Whole package: all '+rowsAll.length+' rows of the summary table of financial effects, '+esc(y)+', € million.</p>'+
     '<div class="kpis">'+kpi('Revenue',rev,'Net change in revenue')+kpi('Expenditure',exp,'Net change in expenditure')+kpi('Effect on the balance',bal,'Revenue minus expenditure; + = lower deficit')+'</div>'+bars+
     (o&&o.status!=='not started'&&o.text_en?'<p>'+esc(o.text_en)+'</p>':'')+'</div>'+
     '<div class="sec"><h3>Main measures</h3>'+topT+'</div>'+
-    '<div class="sec"><h3>Effects by 2026 CSR</h3>'+(recs.length?aggTable(byCsr,recs.map(c=>c.id),k=>{const c=IDX.csr.get(k);return c?'CSR '+c.number+(c.title?' – '+c.title:''):k}):'<p class="small muted">CSR text not loaded yet.</p>')+'</div>'+
     '<div class="sec"><h3>Effects by thematic area</h3>'+aggTable(byArea,REF.thematic_areas.map(a=>a.id),areaN)+'</div>'+
     '<div class="sec"><h3>Effects by ministry</h3>'+((REF.ministries||[]).length?aggTable(byMin,REF.ministries.map(x=>x.id),minL):'<p class="small muted">Ministry list not loaded yet.</p>')+'</div>'+mcSummary()+'</section>';
 }
