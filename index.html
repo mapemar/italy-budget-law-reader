@@ -13,7 +13,7 @@
 :root{
   --paper:#f5f6f8; --sheet:#ffffff; --ink:#18202b; --ink-2:#4a5566; --ink-3:#6b7585; --rule:#d9dde4; --rule-2:#e9ecf1;
   --accent:#1f4f8f; --accent-2:#e7eef8; --accent-ink:#ffffff;
-  --ok:#1d6b3a; --warn:#8a5a00; --bad:#9b2a1d; --ok-bg:#e3f2e8; --warn-bg:#fbf0d9; --bad-bg:#f9e4e1; --hl:#fff4c2;
+  --ok:#1d6b3a; --warn:#8a5a00; --bad:#9b2a1d; --ok-bg:#e3f2e8; --warn-bg:#fbf0d9; --bad-bg:#f9e4e1; --hl:#fff4c2; --red:#c0151b; --red-bg:#fdecec; --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --seg-u:#b7bec9; --seg-n:#e1e5eb;
   --f-display:"Newsreader","Iowan Old Style",Georgia,serif;
   --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -22,7 +22,7 @@
 @media (prefers-color-scheme: dark){:root{
   --paper:#11151b; --sheet:#181d25; --ink:#e6e9ee; --ink-2:#b4bcc8; --ink-3:#8b95a4; --rule:#2c3440; --rule-2:#232a34;
   --accent:#8fb4ea; --accent-2:#1d2a3d; --accent-ink:#0d1620;
-  --ok:#7fd39a; --warn:#e5b95a; --bad:#f09a8c; --ok-bg:#16301f; --warn-bg:#352a12; --bad-bg:#3a1c18; --hl:#3d3514; color-scheme:dark}}
+  --ok:#7fd39a; --warn:#e5b95a; --bad:#f09a8c; --ok-bg:#16301f; --warn-bg:#352a12; --bad-bg:#3a1c18; --hl:#3d3514; --red:#ff7b7b; --red-bg:#3a1a1c; --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --seg-u:#5b6472; --seg-n:#323a46; color-scheme:dark}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--paper);color:var(--ink);font:15px/1.5 var(--f-body);margin:0}
@@ -52,7 +52,7 @@ select,input[type=search]{border:1px solid var(--rule);background:var(--sheet);b
 .tabs{display:flex;gap:2px;flex-wrap:wrap}
 .tabs button{border:0;background:none;padding:6px 12px;border-radius:var(--r);color:var(--ink-2);font-weight:500}
 .tabs button[aria-selected=true]{background:var(--accent-2);color:var(--accent)}
-.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:1}
 .filters select{max-width:230px}
 /* views */
 main{padding-block:18px 60px}
@@ -103,6 +103,74 @@ dl.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;
 dl.kv dt{color:var(--ink-3)} dl.kv dd{margin:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:var(--r);font-size:13.5px;z-index:50}
 .badge{display:inline-block;border:1px solid currentColor;border-radius:10px;padding:0 8px;font-size:.85em}.lh-item{border:1px solid var(--line,#ddd);border-radius:6px;padding:8px 10px;margin:8px 0}.lh-item summary{cursor:pointer;font-weight:600}.lh-chain{margin:4px 0 8px 18px;padding:0;font-size:.9em}.lh-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}.lh-text{white-space:pre-wrap;font-size:.88em;background:rgba(127,127,127,.08);padding:8px;border-radius:4px}@media(max-width:800px){.lh-cols{grid-template-columns:1fr}}
+
+/* readability layer (30/11/2026) */
+.k2{font-size:13px;color:var(--ink-3);margin-right:2px}
+.moref{position:relative}.moref>summary{cursor:pointer;list-style:none;border:1px solid var(--rule);border-radius:var(--r);padding:5px 10px;background:var(--sheet);font-size:14px}
+.moref>summary::-webkit-details-marker{display:none}.moref[open]>summary{border-color:var(--accent);color:var(--accent)}
+.moref .mf{display:flex;flex-wrap:wrap;gap:6px;padding-top:6px}
+.filters select{max-width:260px}
+.mdet .crumb{font-size:13.5px;color:var(--ink-3);margin-bottom:4px}
+.lnk{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;font:inherit}
+.mdet h2{font-size:clamp(22px,2.6vw,28px)}
+.brief{font-size:17px;color:var(--ink-2);margin:8px 0 14px;max-width:75ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:0 0 8px}
+.fact{border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px}
+.fact .k{font-size:13px;color:var(--ink-3)}
+.fact .v{font-size:17px;font-weight:600;margin:2px 0 3px;line-height:1.3}
+.fact .w{font-size:14px;color:var(--ink-2)}
+.fact .also{display:block;color:var(--ink-3);font-size:13px;margin-top:2px}
+.fact .nc{font-weight:400;color:var(--ink-3);font-size:15px}
+.fact .yr{display:inline-block;margin-right:10px;font-variant-numeric:tabular-nums;white-space:nowrap}.fact .yr small{font-weight:400;color:var(--ink-3);font-size:12px}
+.fact details{margin-top:6px;font-size:13px;color:var(--ink-2)}
+.fact summary,details.more>summary{cursor:pointer;color:var(--accent);font-size:13.5px}
+.pill{display:inline-block;font-size:14px;padding:1px 9px;border-radius:999px;background:var(--accent-2);color:var(--accent)}
+.mdet h3,.panel h3{margin:22px 0 8px}
+ul.does{margin:0;padding-left:20px;font-size:15px}ul.does li{margin:4px 0}
+details.more{margin:8px 0;font-size:14px}details.more p{font-size:14px}
+.lh{border-top:1px solid var(--rule-2);padding:12px 0}
+.lh:first-of-type{border-top:0}
+.lh p{margin:4px 0 6px;font-size:14.5px}
+.lh-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14.5px}
+.lh.new{border:1px dashed var(--rule);border-radius:var(--r);padding:8px 12px;margin:8px 0}
+.bref{border:1px solid var(--red);color:var(--red);background:none;border-radius:4px;padding:0 6px;font-size:12px;line-height:1.6}
+.bref:hover{background:var(--red-bg)}
+.legend{font-size:12.5px;color:var(--ink-3);margin-top:6px}
+.tc{font-family:var(--f-display);font-size:16.5px;line-height:1.6;border-left:3px solid var(--red);padding:2px 0 2px 14px;margin:6px 0;white-space:pre-wrap}
+.tc.ins-all{max-height:340px;overflow:auto}
+.tc.short{font-size:16px}
+del{color:var(--red);text-decoration:line-through;text-decoration-thickness:1.5px}
+ins{color:var(--red);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;background:var(--red-bg)}
+.tc.ins-all ins{background:none}
+h4{font-family:var(--f-display);font-weight:500;font-size:16px;margin:14px 0 4px}
+ol.tl{list-style:none;margin:4px 0;padding:0;position:relative}
+ol.tl::before{content:"";position:absolute;left:51px;top:8px;bottom:8px;width:2px;background:var(--rule)}
+ol.tl li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:24px;padding:5px 0;position:relative;font-size:14.5px}
+ol.tl li::after{content:"";position:absolute;left:47px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--sheet);border:2px solid var(--ink-3)}
+ol.tl li.now::after{border-color:var(--red);background:var(--red)}
+ol.tl .y{font-weight:600;font-variant-numeric:tabular-nums}
+ol.tl small{display:block;color:var(--ink-3);font-size:12.5px;margin-top:1px}
+table.fx{font-size:14px;max-width:640px}table.fx td,table.fx th{padding:6px 10px}
+table.fx tr.tot td{font-weight:600;border-top:1px solid var(--rule)}
+.cap{font-size:12.5px;color:var(--ink-3);margin:4px 0}
+table.mlist{font-size:13.5px}table.mlist .mt{font-weight:600}
+table.mlist tr.grp td{background:var(--paper);font-weight:600;color:var(--ink-2);padding-top:12px}
+.gl{margin-top:16px}
+
+.sumhead{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+.sumhead h2{margin-right:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0 14px}
+.kpi{border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px}
+.kpi .k{font-size:13px;color:var(--ink-3)}.kpi .v{font-size:clamp(24px,3vw,30px);font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}.kpi .w{font-size:13px;color:var(--ink-2)}
+.ptw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+.ptw-i.wide{grid-column:1/-1}
+@media(max-width:700px){.ptw{grid-template-columns:minmax(0,1fr)}}
+.pt{font-weight:600;font-size:15px}.ps{font-size:12.5px;color:var(--ink-3);margin-bottom:6px}
+.seg{display:flex;height:22px;border-radius:4px;overflow:hidden;gap:2px;background:var(--sheet)}
+.seg span{min-width:2px}
+ul.lg{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}
+ul.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.pill.sm{font-size:12px;padding:0 7px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -119,23 +187,23 @@ dl.kv dt{color:var(--ink-3)} dl.kv dd{margin:0}
 </div></header>
 <nav class="bar" aria-label="Views and filters"><div class="wrap">
   <div class="tabs" role="tablist">
-    <button type="button" role="tab" data-tab="articles">Articles</button>
+    <button type="button" role="tab" data-tab="summary">Overview</button>
     <button type="button" role="tab" data-tab="measures">Measures</button>
-    <button type="button" role="tab" data-tab="summary">Summary</button>
-    <button type="button" role="tab" data-tab="method">Method &amp; sources</button>
+    <button type="button" role="tab" data-tab="articles">Articles</button>
   </div>
   <div class="filters">
     <select id="f-area" aria-label="Filter by thematic area"></select>
+    <input type="search" id="f-q" placeholder="Search ID, title, text" aria-label="Search">
+    <details class="moref"><summary>More filters</summary><div class="mf">
     <select id="f-min" aria-label="Filter by ministry"></select>
     <select id="f-csr" aria-label="Filter by Country-Specific Recommendation"></select>
     <select id="f-rel" aria-label="Filter by relevance"></select>
-    <select id="f-lp" aria-label="Filter by low-priority flag"></select>
     <select id="f-mc" aria-label="Filter by model category (pilot)" hidden></select>
-    <select id="f-es" aria-label="Show revenue or expenditure rows of the financial effects"><option value="">Financial effects: revenue and expenditure</option><option value="E">Revenue rows only (E/S=E)</option><option value="S">Expenditure rows only (E/S=S)</option></select>
-    <select id="f-sg" aria-label="Show rows by sign of the effect"><option value="">Sign of the effect: + and −</option><option value="+">Rows with a positive effect (+)</option><option value="-">Rows with a negative effect (−)</option></select>
-    <input type="search" id="f-q" placeholder="Search ID, title, text" aria-label="Search">
+    <select id="f-es" aria-label="Show revenue or expenditure rows of the financial effects"><option value="">Revenue and expenditure</option><option value="E">Revenue only</option><option value="S">Expenditure only</option></select>
+    </div></details>
     <button type="button" class="btn" id="f-reset">Reset</button>
     <span id="f-count" class="small muted" aria-live="polite"></span>
+    <button type="button" class="lnk small muted" id="method-lnk" style="margin-left:auto">Method &amp; sources</button>
   </div>
 </div></nav>
 <main class="wrap" id="view"><div class="panel empty">Loading…</div></main>
@@ -158,7 +226,7 @@ const live=c=>c&&!(c.review&&c.review.status==='rejected')?c:null;
 
 let REG,REF,SCHEMA,D,IDX,YEARS;
 let MC=null; /* pilot model classification (spec v0), optional */
-const S={tab:'articles',sel:null,msel:null,bal:'IN',es:'',sg:'',f:{area:'',min:'',csr:'',rel:'',lp:'',mc:'',q:''}};
+const S={tab:'summary',yr:'',sel:null,msel:null,bal:'IN',es:'',sg:'',f:{area:'',min:'',csr:'',rel:'',lp:'',mc:'',q:''}};
 
 /* ---------- load ---------- */
 (async function(){
@@ -200,6 +268,7 @@ function buildIndex(){
 const isS=r=>/E\/S=S/.test(r.note||'');
 const sval=(r,b,y)=>{const v=val(r,b,y);return v==null?null:(isS(r)?-v:v)}; /* effect on the balance: E added, S subtracted (rule U034, verified 28/11/2026) */
 /* gross effect kind of a row-year: revenue/expenditure increase/decrease, signs as printed, never offset */
+const sideSum=(rows,b,y,side)=>{let s=null;for(const r of rows){if(isS(r)!==(side==='S'))continue;const v=val(r,b,y);if(v==null)continue;s=round((s||0)+v)}return s};
 const GK=[['rev_up','Revenue increases'],['rev_down','Revenue decreases'],['exp_up','Expenditure increases'],['exp_down','Expenditure decreases']];
 const gkind=(r,v)=>(isS(r)?'exp':'rev')+(v>0?'_up':'_down');
 const gross=(rows,b,y)=>{const g={};for(const r of rows){const v=val(r,b,y);if(v==null||v===0)continue;const k=gkind(r,v);g[k]=round((g[k]||0)+v)}return g};
@@ -224,19 +293,18 @@ const lpOn=m=>{const l=live(m.low_priority);return !!(l&&l.value===true)};
 /* ---------- filters ---------- */
 function initControls(){
   const opt=(v,t,dis)=>'<option value="'+esc(v)+'"'+(dis?' disabled':'')+'>'+esc(t)+'</option>';
-  $('#f-area').innerHTML=opt('','All thematic areas')+REF.thematic_areas.map(a=>opt(a.id,a.id+' '+a.label)).join('')+opt('_none','Not yet classified');
+  $('#f-area').innerHTML=opt('','All thematic areas')+REF.thematic_areas.map(a=>opt(a.id,a.label)).join('')+opt('_none','Not yet classified');
   const mins=REF.ministries||[];
   $('#f-min').innerHTML=opt('','All ministries')+(mins.length?mins.map(x=>opt(x.id,x.label_en||x.label_it)).join('')+opt('_none','Not yet classified'):opt('_na','Ministries not loaded yet',true));
   const recs=REF.csr_framework.recommendations||[];
   $('#f-csr').innerHTML=opt('','All CSRs')+(recs.length?recs.map(c=>opt(c.id,'CSR '+c.number+(c.title?' – '+c.title:''))+(c.subcategories||[]).map(s=>opt(s.id,'   '+s.label)).join('')).join(''):opt('_na','CSRs not loaded yet',true));
   $('#f-rel').innerHTML=opt('','Any relevance')+REF.relevance_scale.levels.map(l=>opt(l.id,'Relevance: '+l.id)).join('')+opt('_none','Relevance not yet classified');
-  $('#f-lp').innerHTML=opt('','Low-priority flag: any')+opt('yes','Flagged: '+REF.low_priority.label)+opt('no','Not flagged');
+  if(!D.measures.some(m=>live(m.relevance)))$('#f-rel').hidden=true;
   if(MC){const sel=$('#f-mc');sel.hidden=false;sel.innerHTML=opt('','Model category (pilot): any')+MC.categories.map(c=>opt(c.code,c.code+' '+c.label)).join('')+opt('_any','In the pilot sample')+opt('_none','Not in the pilot sample')}
-  for(const k of ['area','min','csr','rel','lp','mc'])$('#f-'+k).addEventListener('change',e=>{S.f[k]=e.target.value;render()});
-  $('#f-sg').addEventListener('change',e=>{S.sg=e.target.value;render()});
+  for(const k of ['area','min','csr','rel','mc'])$('#f-'+k).addEventListener('change',e=>{S.f[k]=e.target.value;render()});
   $('#f-es').addEventListener('change',e=>{S.es=e.target.value;render()});
   let t;$('#f-q').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{S.f.q=e.target.value.trim();render()},150)});
-  $('#f-reset').addEventListener('click',()=>{S.es='';S.sg='';$('#f-es').value='';$('#f-sg').value='';S.f={area:'',min:'',csr:'',rel:'',lp:'',mc:'',q:''};for(const k of ['area','min','csr','rel','lp','mc','q'])$('#f-'+k).value='';render()});
+  $('#f-reset').addEventListener('click',()=>{S.es='';S.sg='';$('#f-es').value='';S.f={area:'',min:'',csr:'',rel:'',lp:'',mc:'',q:''};for(const k of ['area','min','csr','rel','mc','q'])$('#f-'+k).value='';render()});
   document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{S.tab=b.dataset.tab;setHash('');render()}));
   /* law selector */
   const ls=$('#law-sel');
@@ -246,8 +314,10 @@ function initControls(){
   const m=D.meta;
   $('#law-title').textContent=D._empty?'Italy Budget Law Reader':(m.title_en||D.law_id);
   $('#law-meta').innerHTML=D._empty?'<span class="muted">Reference data and schema '+esc(SCHEMA.schema_version)+' loaded</span>'
-    :[m.bill_ref,m.stage,D.version_date&&'bill version '+D.version_date,m.as_of&&'extracted '+m.as_of,m.horizon&&m.horizon.length&&'horizon '+m.horizon.join('–'),m.unit_default].filter(Boolean).map(esc).join(' · ');
+    :[m.bill_ref,D.version_date&&'bill of '+D.version_date,m.as_of&&'data as of '+m.as_of,m.horizon&&m.horizon.length&&m.horizon.join('–'),m.unit_default].filter(Boolean).map(esc).join(' · ');
+  if(m.stage)$('#law-meta').title=m.stage;
   $('#xl-btn').addEventListener('click',exportXlsx);
+  $('#method-lnk').addEventListener('click',()=>{S.tab='method';setHash('');render();window.scrollTo({top:0})});
   $('#view').addEventListener('click',onClick);
   window.addEventListener('hashchange',()=>{routeFromHash();render()});
 }
@@ -285,11 +355,12 @@ function routeFromHash(){
   else if(IDX.mea.has(h)){S.tab='measures';S.msel=h}
 }
 function onClick(e){
-  const t=e.target.closest('[data-art],[data-par],[data-mea],[data-bal],[data-go]');if(!t)return;
+  const t=e.target.closest('[data-art],[data-par],[data-mea],[data-bal],[data-yr],[data-go]');if(!t)return;
   if(t.dataset.art){S.tab='articles';S.sel=t.dataset.art;setHash(S.sel);render();window.scrollTo({top:0})}
   else if(t.dataset.par){S.tab='articles';S.sel=t.dataset.par;setHash(S.sel);render();const el=document.getElementById('para-'+S.sel);if(el)el.scrollIntoView({block:'start'})}
   else if(t.dataset.mea){S.tab='measures';S.msel=t.dataset.mea;setHash(S.msel);render();const el=$('#mdetail');if(el)el.scrollIntoView({block:'start'})}
   else if(t.dataset.bal){S.bal=t.dataset.bal;render()}
+  else if(t.dataset.yr){S.yr=t.dataset.yr;render()}
   else if(t.dataset.go){S.tab=t.dataset.go;render()}
 }
 
@@ -316,14 +387,11 @@ function fiscTable(rows,opt={}){
 /* Article-level gross totals (revenue/expenditure increases/decreases, never offset); component rows of the summary table are kept below, collapsed. */
 function fiscTotal(all){
   const esOf=r=>{const m=/E\/S=([ES])/.exec(r.note||'');return m?m[1]:''};
-  const sgOk=r=>{if(!S.sg)return true;for(const b of BAL)for(const y of YEARS){const v=val(r,b,y);if(v!=null&&(S.sg==='+'?v>0:v<0))return true}return false};
-  const rows=all.filter(r=>(!S.es||esOf(r)===S.es)&&sgOk(r));
-  if(!rows.length)return (S.es||S.sg)?'<p class="small muted">No row matches the revenue/expenditure and sign filters ('+all.length+' rows in total).</p>':fiscTable(rows);
-  const h1='<tr><th rowspan="2">Gross total</th>'+BAL.map(b=>'<th class="bg" colspan="'+YEARS.length+'" title="'+esc(balL(b)+' – '+(IDX.bal.get(b)||{}).basis)+'">'+b+'</th>').join('')+'</tr>';
-  const h2='<tr>'+BAL.map(()=>YEARS.map((y,i)=>'<th class="num'+(i===0?' bg':'')+'">'+esc(y)+'</th>').join('')).join('')+'</tr>';
-  const G=BAL.map(b=>YEARS.map(y=>gross(rows,b,y)));
-  const body=GK.map(([k,lab])=>{if(!G.some(a=>a.some(g=>g[k]!=null)))return '';return '<tr><td><b>'+lab+'</b></td>'+G.map(a=>a.map((g,i)=>g[k]==null?'<td class="num blank'+(i===0?' bl':'')+'" title="None, or not given in the source">—</td>':'<td class="num'+(i===0?' bl':'')+'"><b>'+fmt(g[k])+'</b></td>').join('')).join('')+'</tr>'}).join('');
-  return '<div class="tscroll"><table><caption>'+esc(D.meta.unit_default||'')+'. Gross totals of '+rows.length+' rows of the summary table (E/S coded), signs as printed: revenue and expenditure, increases and decreases are kept apart and never offset. — = none or not given (not zero). SNF, FAB and IN are separate balances.'+((S.es||S.sg)?' Filters on.':'')+'</caption><thead>'+h1+h2+'</thead><tbody>'+(body||'<tr><td colspan="10" class="muted">No value in the selected rows.</td></tr>')+'</tbody></table></div>'+'<details class="lh-item"><summary>Component rows of the summary table ('+rows.length+')</summary>'+fiscTable(rows,{measure:true})+'</details>';
+  const rows=all.filter(r=>r.match_status!=='excluded'&&(!S.es||esOf(r)===S.es));
+  if(!rows.length)return (S.es)?'<p class="small muted">No row matches the revenue/expenditure filter.</p>':fiscTable(rows);
+  const cell=v=>v==null?'<td class="num blank">—</td>':'<td class="num">'+fm(v)+'</td>';
+  const body=BAL.map(b=>'<tr class="grp"><td colspan="'+(1+YEARS.length)+'">'+esc(balL(b))+'</td></tr>'+[['E','Revenue'],['S','Expenditure']].map(([k,l])=>'<tr><td>'+l+'</td>'+YEARS.map(y=>cell(sideSum(rows,b,y,k))).join('')+'</tr>').join('')+'<tr class="tot"><td>Effect on the balance</td>'+YEARS.map(y=>cell(netOf(rows,b,y))).join('')+'</tr>').join('');
+  return '<div class="tscroll"><table class="fx mlist"><thead><tr><th>€ million</th>'+YEARS.map(y=>'<th class="num">'+esc(y)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'+'<details class="more"><summary>Rows of the summary table ('+rows.length+')</summary>'+fiscTable(rows,{measure:true})+'</details>';
 }
 /* Articles navigator */
 /* Model classification (pilot) */
@@ -359,68 +427,183 @@ function vArticles(){
     (a.id===cur.id?'<div class="plist">'+(a.paragraphs||[]).map(p=>'<button type="button" data-par="'+esc(p)+'" class="'+(p===S.sel?'on':'')+'">'+esc((IDX.par.get(p)||{}).number??p)+'</button>').join('')+'</div>':'')).join('');
   const pars=(cur.paragraphs||[]).map(p=>IDX.par.get(p)).filter(Boolean).map(p=>{
     const mids=IDX.parMea.get(p.id)||[];const rows=IDX.parRows.get(p.id)||[];
-    return '<section class="para'+(p.id===S.sel?' sel':'')+'" id="para-'+esc(p.id)+'"><div class="phead"><b class="mono">'+esc(p.id)+'</b><span class="small muted">Paragraph '+esc(p.number)+(p.page?' · source p. '+esc(p.page):'')+(p.src?' · '+esc(p.src):'')+(p.has_fiscal_effects===false?' · no financial effects in the summary table':'')+'</span></div>'+
+    return '<section class="para'+(p.id===S.sel?' sel':'')+'" id="para-'+esc(p.id)+'"><div class="phead"><b class="mono">'+esc(p.id)+'</b><span class="small muted">Paragraph '+esc(p.number)+(p.page?' · p. '+esc(p.page):'')+'</span></div>'+
       (p.summary_en?'<div><span class="eyebrow">Summary (English)</span> '+esc(p.summary_en)+'</div>':'')+
-      '<div class="eyebrow" style="margin-top:6px">Official text (Italian)</div><div class="itext" lang="it">'+esc(p.text_it||'')+'</div>'+
+      '<div class="itext" lang="it">'+esc(p.text_it||'')+'</div>'+
       '</section>'}).join('');
   const amids=[...new Set((cur.paragraphs||[]).flatMap(p=>IDX.parMea.get(p)||[]))];
   const arows=[...new Map((cur.paragraphs||[]).flatMap(p=>IDX.parRows.get(p)||[]).map(r=>[r.id,r])).values()];
-  const ahead=(amids.length?'<div class="chips"><span class="eyebrow">Measure</span>'+amids.map(id=>{const m=IDX.mea.get(id);return '<button type="button" class="chip" data-mea="'+esc(id)+'">'+esc(id)+' '+esc(m?m.title_en:'')+(m&&lpOn(m)?' <span class="flag">low priority</span>':'')+'</button>'}).join('')+'</div>':'<div class="small muted">No measure linked yet.</div>')+(arows.length?'<h3>Financial effects (whole article)</h3>'+fiscTotal(arows):'')+mcSection(cur.number)+'<h3>Legal history</h3>'+(amids.length?amids.map(id=>legalHist(IDX.mea.get(id))).join(''):'<p class="small muted">No measure linked yet.</p>')+'<h3>Text of the article</h3>';
-  return '<div class="two"><nav class="panel alist" aria-label="Articles">'+list+'</nav><article class="panel"><div class="eyebrow">Article '+esc(cur.number)+(cur.title_part?' · '+esc(cur.title_part):'')+'</div><h2>'+esc(cur.heading_en||'')+'</h2>'+(cur.heading_it?'<div class="muted" lang="it">'+esc(cur.heading_it)+'</div>':'')+(cur.page?'<div class="small muted">Source p. '+esc(cur.page)+'</div>':'')+ahead+pars+'</article></div>';
+  const ahead=(amids.length?'<div class="chips"><span class="k2">Measure</span>'+amids.map(id=>{const m=IDX.mea.get(id);return '<button type="button" class="chip" data-mea="'+esc(id)+'">'+esc(id)+' '+esc(m?m.title_en:'')+'</button>'}).join('')+'</div>':'<div class="small muted">No measure linked yet.</div>');
+  const atail=(amids.length?'<h3>What changes in the law</h3>'+amids.map(id=>legalHist(IDX.mea.get(id))).join(''):'')+(arows.length?'<h3>Financial effects (whole article)</h3>'+fiscCompact(arows):'')+mcSection(cur.number);
+  return '<div class="two"><nav class="panel alist" aria-label="Articles">'+list+'</nav><article class="panel"><div class="eyebrow">Article '+esc(cur.number)+(cur.title_part?' · '+esc(cur.title_part):'')+'</div><h2>'+esc(cur.heading_en||'')+'</h2>'+(cur.heading_it?'<div class="muted" lang="it">'+esc(cur.heading_it)+'</div>':'')+ahead+'<h3>Text of the article</h3>'+pars+atail+'</article></div>';
 }
 
-/* Measures */
-function clsCard(label,c,valueHtml,extra){
-  if(!c)return '<div class="cls"><div class="eyebrow">'+label+'</div><div class="muted">Not yet classified</div></div>';
-  const rv=c.review||{};
-  return '<div class="cls'+(rv.status==='rejected'?' rej':'')+'"><div class="eyebrow">'+label+'</div><div class="cv">'+valueHtml+'</div>'+(extra||'')+(c.rationale?'<p>'+esc(c.rationale)+'</p>':'')+
-    '<div class="small muted">Confidence: '+esc(c.confidence||'–')+' · Review: '+esc(revL(c))+(rv.by?' ('+esc(rv.by)+(rv.date?', '+esc(rv.date):'')+')':'')+(rv.note?' – '+esc(rv.note):'')+'</div></div>';
+/* Measures – plain-language fiche. Rationale, confidence, review and lineage stay in the data and in the Excel export, not on screen. */
+const areaN=id=>id&&IDX.area.get(id)?IDX.area.get(id).label:(id||'');
+const minN=id=>minL(id).replace(/^Ministry (of the |of |for )/,'');
+const ALN={explicit:'direct link',indirect:'indirect link',weak_or_absent:'weak or no link',counter:'runs counter'};
+const DEFV={no:'Lasting effect',partial:'Partly a shift in time',yes:'Shift in time only'};
+const fm=v=>Number(v).toLocaleString('en-GB',{maximumFractionDigits:1,signDisplay:'exceptZero'});
+const fm0=v=>Number(v).toLocaleString('en-GB',{maximumFractionDigits:1});
+const netOf=(rows,b,y)=>{let s=null;for(const r of rows){const v=sval(r,b,y);if(v==null)continue;s=round((s||0)+v)}return s};
+const liveRows=m=>(IDX.meaRows.get(m.id)||[]).filter(r=>r.match_status!=='excluded');
+const artOfM=m=>{const p=IDX.par.get((m.refs||[])[0]);return p?IDX.art.get(p.article):null};
+const billRef=r=>{const x=/^A(\d+)-p(\d+)(.*)$/.exec(r||'');return x?{par:'A'+x[1]+'-p'+x[2],label:'Art. '+x[1]+'('+x[2]+')'+x[3]}:{par:'',label:r||''}};
+const csrCell=m=>{const c=live(m.csr);if(!c)return '<span class="muted">–</span>';const k=IDX.csr.get(c.primary&&c.primary.csr);return '<span class="pill sm">'+esc((k?'CSR '+k.number:'')+' · '+(ALN[c.value]||c.value))+'</span>'};
+const why=(lab,html)=>html?'<details><summary>'+esc(lab)+'</summary>'+html+'</details>':'';
+const fact=(k,v,w,d)=>'<div class="fact"><div class="k">'+esc(k)+'</div><div class="v">'+v+'</div>'+(w?'<div class="w">'+w+'</div>':'')+(d||'')+'</div>';
+const nc='<span class="nc">Not yet classified</span>';
+
+function impactFact(m){
+  const rows=liveRows(m);if(!rows.length)return fact('Budget impact','No financial effect','No row in the summary table of financial effects.');
+  const n=YEARS.map(y=>netOf(rows,'IN',y));
+  const same=n.every(v=>v!=null&&v===n[0]);
+  const v=same?(n[0]===0?'Neutral':fm(n[0])+' a year'):YEARS.map((y,i)=>'<span class="yr"><small>'+esc(y)+'</small> '+(n[i]==null?'—':fm(n[i]))+'</span>').join('');
+  return fact('Budget impact',v,'€ million, effect on net borrowing; + = lower deficit.',why('How it is computed','Revenue changes minus expenditure changes, on net borrowing (general government, ESA 2010 accrual basis), from the summary table of financial effects. The other balances are under Financial effects below.'));
 }
-function measureDetail(m){
-  const t=m.thematic,r=m.relevance,l=m.low_priority,c=m.csr,p=m.profile;
-  const rows=IDX.meaRows.get(m.id)||[];
-  const relCrit=r&&r.criteria?'<ul class="small" style="margin:4px 0;padding-left:18px">'+REF.relevance_scale.criteria.map(k=>r.criteria[k.id]?'<li>'+esc(k.label)+': '+esc(r.criteria[k.id])+'</li>':'').join('')+'</ul>':'';
-  return '<section class="panel sec" id="mdetail"><div class="eyebrow">Measure '+esc(m.id)+(m.seed?' · '+esc((IDX.seed.get(m.seed)||{}).label_en||m.seed):'')+'</div><h2>'+esc(m.title_en)+'</h2><p>'+esc(m.description_en||'')+'</p>'+
-    '<div class="chips"><span class="eyebrow">Legal references</span>'+((m.refs||[]).map(p=>'<button type="button" class="chip mono" data-par="'+esc(p)+'">'+esc(p)+'</button>').join('')||'<span class="small muted">none</span>')+'</div>'+
-    (m.lineage&&(m.lineage.note||(m.lineage.merged_from||[]).length||m.lineage.split_from)?'<div class="small muted">Lineage: '+esc([(m.lineage.merged_from||[]).length?'merged from '+m.lineage.merged_from.join(', '):'',m.lineage.split_from?'split from '+m.lineage.split_from:'',m.lineage.note||''].filter(Boolean).join('; '))+'</div>':'')+
-    '<div class="grid-cls">'+
-    clsCard('Thematic area',t,t?esc(areaL(t.primary))+(t.secondary?'<div class="small">Secondary: '+esc(areaL(t.secondary))+'</div>':''):'')+
-    clsCard('Ministry',m.ministry,m.ministry?esc(minL(m.ministry.primary))+((m.ministry.secondary||[]).length?'<div class="small">Secondary: '+esc(m.ministry.secondary.map(minL).join('; '))+'</div>':'')+(m.ministry.basis?'<div class="small">Basis: '+esc(String(m.ministry.basis).replace(/_/g,' '))+'</div>':''):'')+
-    '<div class="cls"><div class="eyebrow">Size</div><p><b>'+esc(sizeOf(m).label)+'</b>'+(sizeOf(m).metric!=null?' · yearly gross on IN: EUR '+fmt(sizeOf(m).metric)+' million':'')+'</p><div class="small muted">'+esc((REF.size_scale||{}).note||'')+'</div></div>'+
-    clsCard('Deferral',m.deferral,m.deferral?esc(defL(m.deferral)):'')+
-    clsCard('Relevance',r,r?'<span class="lvl-'+esc(r.value)+'">'+esc(r.value)+'</span>':'',relCrit)+
-    clsCard(esc(REF.low_priority.label),l,l?(l.value?'<span class="flag">Flagged</span> '+esc((l.criteria||[]).map(x=>x+' '+((IDX.lp.get(x)||{}).label||'')).join('; ')):'Not flagged'):'')+
-    clsCard('2026 CSRs',c,c?esc((IDX.align.get(c.value)?c.value.replace(/_/g,' '):c.value)+' alignment')+'<div class="small">Primary: '+esc(csrL(c.primary)||'–')+'</div>'+((c.secondary||[]).length?'<div class="small">Secondary: '+esc(c.secondary.map(csrL).join('; '))+'</div>':''):'','<div class="small muted">'+esc(REF.csr_alignment_note)+'</div>')+
-    clsCard('Profile (for the aggregate orientation)',p,p?esc([effL(p.effect_type),p.duration&&(IDX.dur.get(p.duration)||{}).label_en,(p.beneficiaries||[]).map(b=>(IDX.ben.get(b)||{}).label_en||b).join(', ')].filter(Boolean).join(' · ')):'')+
-    '</div><h3>Legal history</h3>'+legalHist(m)+'<h3>Financial effects</h3>'+fiscTotal(rows)+'</section>';
+function sizeFact(m){
+  const s=sizeOf(m),sc=REF.size_scale||{};
+  return fact('Size',esc(s.label),s.metric!=null?'Largest yearly amount: €'+fm0(s.metric)+' million.':'',
+    why('Scale',(sc.classes||[]).map(c=>esc(c.label)+' '+(c.max==null?'≥ '+c.min:c.min+'–'+c.max)).join(' · ')+' (€ million). Revenue and spending changes added up without offsetting, on net borrowing, in the largest year.'));
+}
+function factsOf(m){
+  const t=live(m.thematic),mn=live(m.ministry),c=live(m.csr),d=live(m.deferral),r=live(m.relevance),l=live(m.low_priority),p=live(m.profile);
+  const out=[];
+  out.push(t?fact('Thematic area',esc(areaN(t.primary)),esc(t.short_en||'')+(t.secondary?' <span class="also">Also: '+esc(areaN(t.secondary))+'</span>':''),why('Full reasoning',esc(t.rationale||''))):fact('Thematic area',nc));
+  out.push(mn?fact('Ministry',esc(minN(mn.primary)),esc(mn.short_en||'')+((mn.secondary||[]).length?' <span class="also">Also: '+esc(mn.secondary.map(minN).join('; '))+'</span>':''),why('Full reasoning',esc(mn.rationale||''))):fact('Ministry',nc));
+  out.push(impactFact(m));
+  out.push(sizeFact(m));
+  out.push(d?fact('Timing',esc(DEFV[d.value]||d.value),esc(d.short_en||''),why('Full reasoning',esc(d.rationale||'')+(d.evidence?'<br>'+esc(d.evidence):''))):fact('Timing',nc));
+  if(c){const cn=x=>{const k=IDX.csr.get(x&&x.csr);return k?'CSR '+k.number:''};
+    out.push(fact('2026 CSRs','<span class="pill">'+esc(cn(c.primary)+' · '+(ALN[c.value]||c.value))+'</span>',esc(c.short_en||''),
+      why('Full reasoning','<b>Main:</b> '+esc(csrL(c.primary))+((c.secondary||[]).length?'<br><b>Also:</b> '+esc(c.secondary.map(csrL).join('; ')):'')+'<br>'+esc(c.rationale||'')+'<br><i>'+esc(REF.csr_alignment_note||'')+'</i>')))}
+  else out.push(fact('2026 CSRs',nc));
+  if(r)out.push(fact('Relevance','<span class="lvl-'+esc(r.value)+'">'+esc(r.value)+'</span>',esc(r.short_en||''),why('Full reasoning',esc(r.rationale||''))));
+  if(false)out.push(fact(REF.low_priority.label,l.value?'Flagged':'Not flagged',esc(l.short_en||(l.criteria||[]).map(x=>(IDX.lp.get(x)||{}).label||x).join('; ')),why('Full reasoning',esc(l.rationale||''))));
+  if(p)out.push(fact('Profile',esc(effL(p.effect_type)),esc([p.duration&&(IDX.dur.get(p.duration)||{}).label_en,(p.beneficiaries||[]).map(b=>(IDX.ben.get(b)||{}).label_en||b).join(', ')].filter(Boolean).join(' · ')),why('Full reasoning',esc(p.rationale||''))));
+  const miss=[['relevance',r],['profile',p]].filter(x=>!x[1]).map(x=>x[0]);
+  return '<div class="facts">'+out.join('')+'</div>'+(miss.length?'<p class="small muted">Not yet classified: '+miss.join(', ')+'.</p>':'');
+}
+
+/* Financial effects: net borrowing first; other balances and source rows on request */
+function fiscCompact(all){
+  const esOf=r=>{const m=/E\/S=([ES])/.exec(r.note||'');return m?m[1]:''};
+  const sgOk=r=>{if(!S.sg)return true;for(const b of BAL)for(const y of YEARS){const v=val(r,b,y);if(v!=null&&(S.sg==='+'?v>0:v<0))return true}return false};
+  const rows=all.filter(r=>r.match_status!=='excluded'&&(!S.es||esOf(r)===S.es)&&sgOk(r));
+  if(!all.length)return '<p class="small muted">No row of the summary table of financial effects is linked here.</p>';
+  if(!rows.length)return '<p class="small muted">No row matches the revenue/expenditure and sign filters.</p>';
+  const key=b=>JSON.stringify(YEARS.map(y=>[sideSum(rows,b,y,'E'),sideSum(rows,b,y,'S')]));
+  const same=BAL.every(b=>key(b)===key('IN'));
+  const cell=v=>v==null?'<td class="num blank">—</td>':'<td class="num">'+fm(v)+'</td>';
+  const sides=[['E','Revenue'],['S','Expenditure']].filter(([k])=>YEARS.some(y=>sideSum(rows,'IN',y,k)!=null));
+  let body=sides.map(([k,lab])=>'<tr><td>'+lab+'</td>'+YEARS.map(y=>cell(sideSum(rows,'IN',y,k))).join('')+'</tr>').join('');
+  body+='<tr class="tot"><td>Effect on the balance (+ = lower deficit)</td>'+YEARS.map(y=>cell(netOf(rows,'IN',y))).join('')+'</tr>';
+  return '<div class="tscroll"><table class="fx"><thead><tr><th>€ million</th>'+YEARS.map(y=>'<th class="num">'+esc(y)+'</th>').join('')+'</tr></thead><tbody>'+(body||'<tr><td colspan="4" class="muted">No value in the selected rows.</td></tr>')+'</tbody></table></div>'+
+    '<p class="cap">'+(same?'Same values on all three budget balances.':'Net borrowing (general government, the EU deficit measure). The other two balances differ: see below.')+' Revenue and expenditure: net changes, signs as in the source. — = none.'+((S.es||S.sg)?' Filters on.':'')+'</p>'+
+    '<details class="more"><summary>Show by balance and source rows</summary>'+fiscTotal(all)+'</details>';
+}
+
+/* Legal history – the amended provision in track changes */
+const nz=s=>String(s||'').replace(/[’‘]/g,"'").replace(/[“”]/g,'"');
+function shortAct(s){
+  s=String(s||'');
+  const m=/^(Decreto legislativo|Decreto-legge|Legge|D\.P\.R\.)\s+(\d{1,2}°?\s+\S+\s+(\d{4})),\s*n\.\s*(\d+)/i.exec(s);
+  if(!m)return s;
+  const kind={'decreto legislativo':'Legislative Decree','decreto-legge':'Decree-Law','legge':'Law','d.p.r.':'Presidential Decree'}[m[1].toLowerCase()];
+  let rest=s.slice(m[0].length).replace(/^\s*[-–,]\s*/,'').replace(/\(annexed to the decree\)/,'').trim();
+  if(/imposte sui redditi|TUIR/i.test(rest)&&!/^\(legge di/.test(rest))rest='income tax code';
+  else if(/tributi erariali minori/.test(rest))rest='consolidated act on minor State taxes';
+  else if(/versamenti e di riscossione/.test(rest))rest='consolidated act on tax payments and collection';
+  else if(/^\(IRAP\)/.test(rest))rest='IRAP';
+  else rest=rest.replace(/^\((.*)\)$/,'$1');
+  return kind+' '+m[4]+'/'+m[3]+(rest?' ('+rest+')':'');
+}
+/* word-level diff with short equal runs absorbed, so that a replaced phrase reads as one deletion and one insertion */
+function wdiff(a,b){
+  const A=a.match(/\S+|\s+/g)||[],B=b.match(/\S+|\s+/g)||[],n=A.length,m=B.length;
+  const L=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=A[i]===B[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const ops=[];let i=0,j=0;
+  const add=(t,s)=>{const o=ops[ops.length-1];o&&o.t===t?o.s+=s:ops.push({t,s})};
+  while(i<n&&j<m){if(A[i]===B[j]){add('=',A[i]);i++;j++}else if(L[i+1][j]>=L[i][j+1])add('-',A[i++]);else add('+',B[j++])}
+  while(i<n)add('-',A[i++]);while(j<m)add('+',B[j++]);
+  /* absorb equal runs of at most two words lying between changes */
+  const g=[];for(let k=0;k<ops.length;k++){const o=ops[k];
+    if(o.t==='='&&k>0&&k<ops.length-1&&o.s.trim().split(/\s+/).length<=2&&ops[k-1].t!=='='&&ops[k+1].t!=='='){g.push({t:'-',s:o.s},{t:'+',s:o.s})}else g.push(o)}
+  let del='',ins='',out='';const flush=()=>{if(del.trim())out+='<del>'+esc(del)+'</del>';if(ins.trim())out+=(del.trim()?' ':'')+'<ins>'+esc(ins)+'</ins>';del='';ins=''};
+  for(const o of g){if(o.t==='=' ){flush();out+=esc(o.s)}else if(o.t==='-')del+=o.s;else ins+=o.s}
+  flush();return out;
+}
+function tracked(it){
+  const sm=/Replaces (?:the words )?"([^"]+)"\s+with\s+"([^"]+)"/.exec(nz(it.change_summary_en));
+  const before=nz(it.text_before_it),after=nz(it.text_after_it);
+  const mark=(x,y)=>'<del>'+esc(x)+'</del> <ins>'+esc(y)+'</ins>';
+  if(before&&after){
+    if(sm&&before.includes(sm[1])&&before.split(sm[1]).join(sm[2])===after)return before.split(sm[1]).map(esc).join(mark(sm[1],sm[2]));
+    return wdiff(before,after);
+  }
+  if(sm)return mark(sm[1],sm[2]);
+  return '';
 }
 function legalHist(m){
   if(!m)return '';
   const h=m.legal_history;
   if(!h)return '<p class="small muted">Not yet compiled for this measure.</p>';
-  const st={complete:'Complete',partial:'Partial (some texts not retrieved)',not_found:'Not found',not_applicable:'No existing act amended'}[h.status]||h.status;
-  const src=x=>x?'<span class="mono small">'+esc(x)+'</span>':'';
   const items=(h.items||[]).map(it=>{
-    const act=it.amended_act||{};
-    const chain=(it.chain||[]).length?'<ol class="lh-chain">'+it.chain.map(c=>'<li><b>'+esc(c.year||'')+'</b> '+esc(c.act||'')+(c.provision?', '+esc(c.provision):'')+(c.what_en?' — '+esc(c.what_en):'')+(c.source?' '+src(c.source):'')+'</li>').join('')+'</ol>'+(it.chain_truncated?'<div class="small muted">Chain truncated to the origin and the most recent amendments.</div>':''):'<div class="small muted">No earlier amendments recorded.</div>';
-    const txt=(label,t,note)=>'<div class="lh-col"><div class="small"><b>'+label+'</b>'+(note?' <span class="muted">('+esc(note)+')</span>':'')+'</div>'+(t?'<div class="lh-text">'+esc(t)+'</div>':'<div class="small muted">Not available in the sources consulted.</div>')+'</div>';
-    const basis=it.text_after_basis==='official_consolidated'?'official consolidated text':'derived by applying the bill\'s change to the text before';
-    return '<details class="lh-item"><summary><span class="mono">'+esc(it.bill_ref||'')+'</span> · '+esc(it.provision||'')+' — '+esc(act.label||'')+'</summary>'+
-      (it.numbering_note?'<div class="small"><b>Numbering.</b> '+esc(it.numbering_note)+'</div>':'')+
-      '<div class="small"><b>Change</b> ('+esc(it.change_type||'')+'). '+esc(it.change_summary_en||'')+'</div>'+
-      '<div class="small" style="margin-top:6px"><b>History of the provision</b></div>'+chain+
-      (it.change_type==='standalone'?'':'<div class="lh-cols">'+txt('Text before the bill',it.text_before_it,h.as_of?'as in force, '+h.as_of:'')+txt('Text after the bill',it.text_after_it,basis)+'</div>')+
-      '<div class="small">Sources: '+(it.sources||[]).map(x=>esc(x.kind||'')+' '+src(x.ref)+(x.consolidated_at?' ('+esc(x.consolidated_at)+')':'')).join('; ')+'</div></details>';
+    const br=billRef(it.bill_ref),act=it.amended_act||{};
+    const bill=br.par?'<button type="button" class="bref" data-par="'+esc(br.par)+'" title="Open the bill paragraph">Bill '+esc(br.label)+'</button>':'';
+    const sm=/^Replaces (?:the words )?"[^"]+"\s+with\s+"[^"]+"(?: [^:]*)?:\s*/.exec(nz(it.change_summary_en));
+    const expl=sm?nz(it.change_summary_en).slice(sm[0].length):nz(it.change_summary_en);
+    const ex2=expl.replace(/\s*Insertion of a new [^:.]*: there is no text before the bill\.?/,'');const plain=esc(ex2.charAt(0).toUpperCase()+ex2.slice(1));
+    if(it.change_type==='standalone')return '<div class="lh new"><div class="lh-h"><b>New stand-alone rule</b> '+bill+'</div><p>'+plain+'</p></div>';
+    const head='<div class="lh-h"><span><b>'+esc(shortAct(act.label))+'</b>, '+esc(it.provision||'')+'</span> '+(act.url?'<a href="'+esc(act.url)+'" target="_blank" rel="noopener">Normattiva</a> ':'')+bill+'</div>';
+    let txt;
+    if(it.change_type==='insert'&&it.text_after_it)txt='<div class="legend">New text inserted by the bill</div><div class="tc ins-all" lang="it"><ins>'+esc(nz(it.text_after_it))+'</ins></div>';
+    else{const t=tracked(it);
+      txt=it.text_before_it&&it.text_after_it?'<div class="legend">Text in force, as amended by the bill: <del>deleted</del> <ins>inserted</ins></div><div class="tc" lang="it">'+t+'</div>'
+        :t?'<div class="legend">Words replaced (full text in force not available)</div><div class="tc short" lang="it">'+t+'</div>':''}
+    return '<div class="lh">'+head+'<p>'+plain+'</p>'+txt+'</div>';
   }).join('');
-  return '<div class="small"><span class="badge">'+esc(st)+'</span> '+(h.as_of?'<span class="muted">'+esc(h.as_of)+'</span>':'')+'</div>'+(h.note?'<div class="small">'+esc(h.note)+'</div>':'')+items;
+  /* one timeline per measure: steps deduplicated across items, ending with this bill */
+  const seen=new Map();
+  for(const it of h.items||[])for(const c of it.chain||[]){const k=[c.year,c.act,c.provision].join('|');if(!seen.has(k))seen.set(k,c)}
+  const steps=[...seen.values()].sort((a,b)=>(a.year||0)-(b.year||0));
+  const url=c=>{const x=/https?:\/\/\S+/.exec(c.source||'');return x?x[0].replace(/[),;.]+$/,''):''};
+  const li=c=>'<li><span class="y">'+esc(c.year||'')+'</span><span class="t">'+esc(c.what_en||'')+'<small>'+(url(c)?'<a href="'+esc(url(c))+'" target="_blank" rel="noopener">'+esc(shortAct(c.act))+'</a>':esc(shortAct(c.act)))+(c.provision?', '+esc(c.provision):'')+'</small></span></li>';
+  const refs=[...new Set((h.items||[]).map(it=>billRef(it.bill_ref).par).filter(Boolean))];
+  const now='<li class="now"><span class="y">'+esc((D.meta.horizon||[])[0]||'')+'</span><span class="t"><b>This bill</b> <small>'+refs.map(p=>'<button type="button" class="bref" data-par="'+esc(p)+'">'+esc(billRef(p).label)+'</button>').join(' ')+'</small></span></li>';
+  const old=steps.length>4?steps.slice(0,steps.length-3):[],recent=steps.length>4?steps.slice(-3):steps;
+  const tl=steps.length?'<h4>How the rule got here</h4>'+(old.length?'<details class="more"><summary>Earlier steps ('+old.length+')</summary><ol class="tl">'+old.map(li).join('')+'</ol></details>':'')+'<ol class="tl">'+recent.map(li).join('')+now+'</ol>':'';
+  const notes=[h.note,h.as_of&&'Texts in force: '+h.as_of,...(h.items||[]).map(it=>it.numbering_note&&(billRef(it.bill_ref).label+': '+it.numbering_note))].filter(Boolean);
+  const srcs=(h.items||[]).flatMap(it=>(it.sources||[]).map(x=>billRef(it.bill_ref).label+' – '+(x.ref||'')+(x.consolidated_at?' ('+x.consolidated_at+')':'')));
+  const more=(notes.length||srcs.length)?'<details class="more"><summary>Sources and notes</summary>'+notes.map(x=>'<p class="small">'+esc(x)+'</p>').join('')+(srcs.length?'<ul class="small">'+srcs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</details>':'';
+  return items+tl+more;
 }
+
+const GLOSS='<details class="more gl"><summary>Abbreviations</summary><dl class="kv"><dt>IRES</dt><dd>Corporate income tax</dd><dt>IRPEF</dt><dd>Personal income tax</dd><dt>IRAP</dt><dd>Regional tax on productive activities</dd><dt>TUIR</dt><dd>Income tax code (Legislative Decree 117/2026)</dd><dt>SNF</dt><dd>Net balance to be financed: State budget, commitment basis</dd><dt>FAB</dt><dd>Borrowing requirement: cash basis</dd><dt>IN</dt><dd>Net borrowing: general government, ESA 2010 accrual basis (the EU deficit measure)</dd><dt>CSR</dt><dd>Country-specific recommendation addressed to Italy (2026)</dd><dt>DTA</dt><dd>Deferred tax assets</dd></dl></details>';
+
+function measureDetail(m){
+  const a=artOfM(m);
+  return '<section class="panel sec mdet" id="mdetail"><div class="crumb">Measure '+esc(m.id)+(a?' · <button type="button" class="lnk" data-art="'+esc(a.id)+'">Article '+esc(a.number)+'</button>':'')+'</div><h2>'+esc(m.title_en)+'</h2>'+
+    '<p class="brief">'+esc(m.brief_en||'')+'</p>'+factsOf(m)+
+    '<h3>What the measure does</h3>'+((m.points_en||[]).length?'<ul class="does">'+m.points_en.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>'+esc(m.description_en||'')+'</p>')+
+    ((m.points_en||[]).length?'<details class="more"><summary>Full description</summary><p>'+esc(m.description_en||'')+'</p></details>':'')+
+    '<h3>What changes in the law</h3>'+legalHist(m)+
+    '<h3>Financial effects</h3>'+fiscCompact(IDX.meaRows.get(m.id)||[])+GLOSS+'</section>';
+}
+
 function vMeasures(ms){
-  if(!D.measures.length)return emptyP('<b>Measures.</b> No measure identified yet. Measures are seeded from the rows of the summary table of financial effects, then merged or split, then completed with provisions that have no financial effects.');
+  if(!D.measures.length)return emptyP('<b>Measures.</b> No measure identified yet.');
   const sel=S.msel&&IDX.mea.get(S.msel);
-  const rowsH=ms.map(m=>{const t=live(m.thematic),mn=live(m.ministry),r=live(m.relevance),c=live(m.csr);
-    const nrev=[m.thematic,m.ministry,m.relevance,m.low_priority,m.csr,m.profile].filter(x=>x&&x.review&&x.review.status&&x.review.status!=='not_reviewed').length;
-    return '<tr class="clk'+(sel&&sel.id===m.id?' on':'')+'" data-mea="'+esc(m.id)+'"><td class="mono">'+esc(m.id)+'</td><td>'+esc(m.title_en)+'</td><td class="small">'+esc(t?areaL(t.primary):'–')+'</td><td class="small">'+esc(sizeOf(m).label)+(m.deferral&&m.deferral.value!=='no'?' <span class="flag">'+(m.deferral.value==='yes'?'deferral':'part deferral')+'</span>':'')+'</td><td class="small">'+esc(mn?minL(mn.primary):'–')+'</td><td>'+(r?'<span class="lvl-'+esc(r.value)+'">'+esc(r.value)+'</span>':'–')+'</td><td class="small">'+esc(c?csrShort(c.primary)+' · '+String(c.value||'').replace(/_/g,' '):'–')+'</td><td>'+(lpOn(m)?'<span class="flag">flagged</span>':'')+'</td><td class="small">'+nrev+'/5</td><td class="small mono">'+esc((m.refs||[]).join(', '))+'</td></tr>'}).join('');
-  return (sel?measureDetail(sel):'')+'<section class="panel sec"><h3>Measures</h3><div class="tscroll"><table><thead><tr><th>ID</th><th>Measure</th><th>Thematic area</th><th>Size</th><th>Ministry</th><th>Relevance</th><th>CSR</th><th>Low priority</th><th>Reviewed</th><th>Legal references</th></tr></thead><tbody>'+(rowsH||'<tr><td colspan="10" class="muted">No measure matches the current filters.</td></tr>')+'</tbody></table></div></section>';
+  const groups=new Map();
+  for(const m of ms){const t=live(m.thematic);push(groups,t&&t.primary?t.primary:'_none',m)}
+  const order=[...REF.thematic_areas.map(a=>a.id),'_none'].filter(k=>groups.has(k));
+  const cell=v=>v==null?'<td class="num blank">—</td>':'<td class="num">'+fm(v)+'</td>';
+  const row=m=>{const rows=liveRows(m),d=live(m.deferral);
+    return '<tr class="clk'+(sel&&sel.id===m.id?' on':'')+'" data-mea="'+esc(m.id)+'"><td class="mono small">'+esc(m.id)+'</td><td><b class="mt">'+esc(m.title_en)+'</b>'+(m.brief_en?'<div class="small muted">'+esc(m.brief_en)+'</div>':'')+'</td>'+
+      YEARS.map(y=>cell(rows.length?netOf(rows,'IN',y):null)).join('')+'<td class="small">'+esc(sizeOf(m).label)+'</td><td class="small">'+csrCell(m)+'</td><td class="small">'+(d?(d.value==='no'?'Lasting':'<span class="flag">'+(d.value==='yes'?'Shift in time':'Partly a shift')+'</span>'):'<span class="muted">–</span>')+'</td></tr>'};
+  const body=order.map(k=>'<tr class="grp"><td colspan="'+(6+YEARS.length)+'">'+esc(k==='_none'?'Thematic area not yet classified':areaN(k))+' <span class="muted">('+groups.get(k).length+')</span></td></tr>'+groups.get(k).map(row).join('')).join('');
+  return (sel?measureDetail(sel):'')+'<section class="panel sec"><h3>Measures</h3><div class="tscroll"><table class="mlist"><thead><tr><th>ID</th><th>Measure</th>'+YEARS.map(y=>'<th class="num">'+esc(y)+'</th>').join('')+'<th>Size</th><th>2026 CSRs</th><th>Timing</th></tr></thead><tbody>'+(body||'<tr><td colspan="8" class="muted">No measure matches the current filters.</td></tr>')+'</tbody></table></div><p class="cap">Years: effect on net borrowing, € million (+ = lower deficit). Click a measure to open its fiche.</p></section>';
 }
 
 /* Summary */
@@ -443,25 +626,55 @@ function aggTable(map,order,label){
   const keys=[...order.filter(k=>map.has(k)),...(map.has('_none')?['_none']:[])];
   if(!keys.length)return '<p class="small muted">Nothing to aggregate yet.</p>';
   const tr=keys.map(k=>{const o=map.get(k);const bl=YEARS.reduce((s,y)=>s+o.v[b][y].blank,0);
-    return '<tr><td>'+esc(k==='_none'?'Not yet classified':label(k))+'</td>'+YEARS.map(y=>{const v=tot(o.v[b][y]);return v==null?'<td class="num blank">—</td>':'<td class="num">'+fmt(v)+'</td>'}).join('')+'<td class="num">'+o.m.size+'</td><td class="num">'+o.rows+'</td><td class="num">'+bl+'</td></tr>'}).join('');
-  return '<div class="tscroll"><table><thead><tr><th></th>'+YEARS.map(y=>'<th class="num">'+esc(y)+'</th>').join('')+'<th class="num">Measures</th><th class="num">Fiscal rows</th><th class="num">Blank inputs</th></tr></thead><tbody>'+tr+'</tbody><caption>'+esc(balL(b))+' – '+esc((IDX.bal.get(b)||{}).basis||'')+'; '+esc(D.meta.unit_default||'')+'. Primary classification only, so each fiscal row is counted once. Blank inputs are excluded from totals, not treated as zero.</caption></table></div>';
+    return '<tr><td>'+esc(k==='_none'?'Not yet classified':label(k))+'</td>'+YEARS.map(y=>{const v=tot(o.v[b][y]);return v==null?'<td class="num blank">—</td>':'<td class="num">'+fmt(v)+'</td>'}).join('')+'<td class="num">'+o.m.size+'</td></tr>'}).join('');
+  return '<div class="tscroll"><table><thead><tr><th></th>'+YEARS.map(y=>'<th class="num">'+esc(y)+'</th>').join('')+'<th class="num">Measures</th></tr></thead><tbody>'+tr+'</tbody><caption>Effect on the balance, '+esc(balL(b))+', € million (+ = lower deficit). Measures analysed so far; each counted once, under its main classification.</caption></table></div>';
 }
 function vSummary(ms){
-  const balSel='<div class="balsel" role="group" aria-label="Balance">'+BAL.map(b=>'<button type="button" data-bal="'+b+'" aria-pressed="'+(S.bal===b)+'" title="'+esc(balL(b))+'">'+b+'</button>').join('')+'</div>';
-  const byArea=aggregate(ms,areaKey),byCsr=aggregate(ms,csrKey),byMin=aggregate(ms,minKey);
+  const b=S.bal,y=S.yr&&YEARS.includes(S.yr)?S.yr:YEARS[0];
+  const sel=(attr,vals,cur,lab)=>'<div class="balsel" role="group" aria-label="'+lab+'">'+vals.map(v=>'<button type="button" '+attr+'="'+esc(v)+'" aria-pressed="'+(v===cur)+'">'+esc(v)+'</button>').join('')+'</div>';
+  const rowsAll=D.fiscal_rows.filter(r=>r.match_status!=='excluded');
+  const rev=sideSum(rowsAll,b,y,'E'),exp=sideSum(rowsAll,b,y,'S'),bal=rev==null&&exp==null?null:round((rev||0)-(exp||0));
+  const kpi=(k,v,w)=>'<div class="kpi"><div class="k">'+k+'</div><div class="v">'+(v==null?'—':fm(v))+'</div><div class="w">'+w+'</div></div>';
+  /* part-to-whole bars */
+  const natSum=(code)=>{let s=null;for(const r of rowsAll){if(!isS(r)||!new RegExp('Natura='+code+'\\b').test(r.note||''))continue;const v=val(r,b,y);if(v!=null)s=round((s||0)+v)}return s};
+  const vol=r=>{const v=val(r,b,y);return v==null?0:Math.abs(v)};
+  const areaParts=new Map();let unlinked=0,uncl=0;
+  for(const r of rowsAll){const v=vol(r);if(!v)continue;const m=r.measure&&IDX.mea.get(r.measure);
+    if(!m){unlinked+=v;continue}const t=live(m.thematic);if(!t||!t.primary){uncl+=v;continue}areaParts.set(t.primary,(areaParts.get(t.primary)||0)+v)}
+  const areaSeg=[...REF.thematic_areas.filter(a=>areaParts.has(a.id)).map((a,i)=>({lab:a.label,v:areaParts.get(a.id),c:i})),{lab:'Measures not yet classified',v:uncl,c:'u'},{lab:'Not yet linked to a measure',v:unlinked,c:'n'}];
+  const bars='<div class="ptw">'+
+    segBar('Revenue side and spending side','Size of the net change on each side',[{lab:'Revenue',v:Math.abs(rev||0),c:0,val:rev},{lab:'Expenditure',v:Math.abs(exp||0),c:1,val:exp}])+
+    segBar('Spending by nature','Net change in expenditure',[{lab:'Current',v:natSum('C'),c:2},{lab:'Capital',v:natSum('K'),c:3}])+
+    segBar('Package volume by thematic area','All rows of the summary table, in absolute value',areaSeg,true)+'</div>';
+  /* main measures: top 10 by size */
+  const top=[...ms].filter(m=>sizeOf(m).metric!=null).sort((a,c)=>sizeOf(c).metric-sizeOf(a).metric).slice(0,10);
+  const cell=v=>v==null?'<td class="num blank">—</td>':'<td class="num">'+fm(v)+'</td>';
+  const topT=top.length?'<div class="tscroll"><table class="mlist"><thead><tr><th class="num">#</th><th>Measure</th><th>Thematic area</th><th class="num">Revenue</th><th class="num">Expenditure</th><th class="num">Balance</th><th>Size</th><th>2026 CSRs</th></tr></thead><tbody>'+
+    top.map((m,i)=>{const rr=liveRows(m),t=live(m.thematic),re=sideSum(rr,b,y,'E'),ex=sideSum(rr,b,y,'S');
+      return '<tr class="clk" data-mea="'+esc(m.id)+'"><td class="num">'+(i+1)+'</td><td><b class="mt">'+esc(m.title_en)+'</b> <span class="mono small muted">'+esc(m.id)+'</span></td><td class="small">'+(t?esc(areaN(t.primary)):'<span class="muted">–</span>')+'</td>'+cell(re)+cell(ex)+cell(netOf(rr,b,y))+'<td class="small">'+esc(sizeOf(m).label)+'</td><td class="small">'+csrCell(m)+'</td></tr>'}).join('')+
+    '</tbody></table></div><p class="cap">Ranked by size (largest yearly amount over 2027–2029). Revenue, expenditure and balance: '+esc(y)+', '+esc(b)+', € million; balance + = lower deficit. Measures analysed so far: '+ms.length+'.</p>':'<p class="small muted">No measure under the current filters.</p>';
   const recs=REF.csr_framework.recommendations||[];
-  const high=ms.filter(m=>{const r=live(m.relevance);return r&&r.value==='high'});
-  const flagged=ms.filter(lpOn);
-  const mlist=(arr,fn)=>arr.length?'<ul style="padding-left:18px;margin:6px 0">'+arr.map(m=>'<li><button type="button" class="chip" data-mea="'+esc(m.id)+'">'+esc(m.id)+'</button> '+esc(m.title_en)+(fn?' <span class="small muted">'+fn(m)+'</span>':'')+'</li>').join('')+'</ul>':'<p class="small muted">None'+(D.measures.length?' under the current filters.':' yet.')+'</p>';
+  const byArea=aggregate(ms,areaKey),byCsr=aggregate(ms,csrKey),byMin=aggregate(ms,minKey);
   const o=D.orientation;
-  return '<section class="panel"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><h2>Summary</h2>'+balSel+'<span class="small muted">'+esc(balL(S.bal))+'</span></div>'+
-    '<div class="sec"><h3>Effects by thematic area</h3>'+aggTable(byArea,REF.thematic_areas.map(a=>a.id),areaL)+'</div>'+
-    '<div class="sec"><h3>Effects by ministry</h3>'+((REF.ministries||[]).length?aggTable(byMin,REF.ministries.map(x=>x.id),minL):'<p class="small muted">Ministry list not loaded yet.</p>')+'</div>'+
-    '<div class="sec"><h3>Effects by 2026 CSR</h3>'+(recs.length?aggTable(byCsr,recs.map(c=>c.id),k=>{const c=IDX.csr.get(k);return c?'CSR '+c.number+(c.title?' – '+c.title:''):k}):'<p class="small muted">CSR text not loaded yet; it will be added from the text you provide in the chat.</p>')+'</div>'+
-    mcSummary()+
-    '<div class="sec"><h3>Main measures (high relevance)</h3>'+mlist(high)+'</div>'+
-    '<div class="sec"><h3>Flagged: '+esc(REF.low_priority.label)+'</h3>'+mlist(flagged,m=>esc((live(m.low_priority).criteria||[]).join(', ')))+'</div>'+
-    '<div class="sec"><h3>Overall orientation of the package</h3>'+(o&&o.status!=='not started'&&o.text_en?'<p>'+esc(o.text_en)+'</p><div class="small muted">Status: '+esc(o.status)+'</div>':'<p class="small muted">Not started. Descriptive and non-partisan; computed from the fiscal rows and measure profiles once classification is complete (revenue vs expenditure, structural vs one-off, main beneficiaries, weight of financing measures).</p>')+'</div></section>';
+  return '<section class="panel"><div class="sumhead"><h2>Overview of the budget package</h2>'+sel('data-yr',YEARS,y,'Year')+sel('data-bal',BAL,b,'Balance')+'<span class="small muted">'+esc(balL(b))+'</span></div>'+
+    '<div class="sec"><h3>Overall orientation of the package</h3><p class="small muted">Whole package: all '+rowsAll.length+' rows of the summary table of financial effects, '+esc(y)+', € million.</p>'+
+    '<div class="kpis">'+kpi('Revenue',rev,'Net change in revenue')+kpi('Expenditure',exp,'Net change in expenditure')+kpi('Effect on the balance',bal,'Revenue minus expenditure; + = lower deficit')+'</div>'+bars+
+    (o&&o.status!=='not started'&&o.text_en?'<p>'+esc(o.text_en)+'</p>':'')+'</div>'+
+    '<div class="sec"><h3>Main measures</h3>'+topT+'</div>'+
+    '<div class="sec"><h3>Effects by 2026 CSR</h3>'+(recs.length?aggTable(byCsr,recs.map(c=>c.id),k=>{const c=IDX.csr.get(k);return c?'CSR '+c.number+(c.title?' – '+c.title:''):k}):'<p class="small muted">CSR text not loaded yet.</p>')+'</div>'+
+    '<div class="sec"><h3>Effects by thematic area</h3>'+aggTable(byArea,REF.thematic_areas.map(a=>a.id),areaN)+'</div>'+
+    '<div class="sec"><h3>Effects by ministry</h3>'+((REF.ministries||[]).length?aggTable(byMin,REF.ministries.map(x=>x.id),minL):'<p class="small muted">Ministry list not loaded yet.</p>')+'</div>'+mcSummary()+'</section>';
+}
+/* one whole split into parts: a 100% bar with a legend that names every part and its value */
+const SEG=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)','var(--s6)'];
+function segBar(title,sub,parts,wide){
+  const ok=parts.filter(p=>p.v!=null&&p.v>0),tot=ok.reduce((s,p)=>s+p.v,0);
+  if(parts.some(p=>p.v!=null&&p.v<0)||!tot)return '<div class="ptw-i'+(wide?' wide':'')+'"><div class="pt">'+esc(title)+'</div><p class="small muted">Not shown: one of the parts is negative or nil in this year.</p></div>';
+  const col=p=>p.c==='u'?'var(--seg-u)':p.c==='n'?'var(--seg-n)':SEG[p.c%SEG.length];
+  const pct=p=>Math.round(p.v/tot*100);
+  return '<div class="ptw-i'+(wide?' wide':'')+'"><div class="pt">'+esc(title)+'</div><div class="ps">'+esc(sub)+'</div><div class="seg" role="img" aria-label="'+esc(title+': '+ok.map(p=>p.lab+' '+pct(p)+'%').join(', '))+'">'+
+    ok.map(p=>'<span style="flex:'+p.v+';background:'+col(p)+'" title="'+esc(p.lab+': '+fm0(p.v)+' ('+pct(p)+'%)')+'"></span>').join('')+'</div><ul class="lg">'+
+    ok.map(p=>'<li><i style="background:'+col(p)+'"></i>'+esc(p.lab)+' <b>'+pct(p)+'%</b> <span class="muted">'+(p.val!=null?fm(p.val):fm0(p.v))+'</span></li>').join('')+'</ul></div>';
 }
 
 /* Method & sources */
@@ -537,7 +750,7 @@ function exportXlsx(){
     ['Relevance thresholds',REF.relevance_scale.thresholds.status],...(MC?[['Model classification (pilot)','Sheet Model_class_pilot: '+MC.status+'. '+MC.note+' Specification: '+MC.spec+'.']]:[]),['Out of scope',(m.out_of_scope||[]).join('; ')]];
   /* Measures */
   const cr=c=>[c?c.rationale||'':'',c?c.confidence||'':'',c?revL(c):''];
-  const mh=['Law ID','Measure ID','Title','Description','Legal references','Seed','Lineage',
+  const mh=['Law ID','Measure ID','Title','Summary','Description','Legal references','Seed','Lineage',
     'Thematic area (primary)','Thematic area (secondary)','Thematic – rationale','Thematic – confidence','Thematic – review',
     'Ministry (primary)','Ministry (secondary)','Ministry – basis','Ministry – rationale','Ministry – confidence','Ministry – review',
     'Relevance','Relevance – fiscal impact','Relevance – beneficiaries','Relevance – nature','Relevance – rationale','Relevance – confidence','Relevance – review',
@@ -545,7 +758,7 @@ function exportXlsx(){
     'CSR alignment','CSR primary','CSR secondary','CSR – rationale','CSR – confidence','CSR – review',
     'Effect type','Duration','Beneficiaries','Profile – rationale','Profile – confidence','Profile – review','Size class','Yearly gross on IN (EUR m)','Deferral','Deferral – rationale','Fiscal rows'];
   const mr=ms.map(x=>{const t=x.thematic,r=x.relevance,l=x.low_priority,c=x.csr,p=x.profile,lin=x.lineage||{};
-    return [L,x.id,x.title_en||'',x.description_en||'',(x.refs||[]).join('; '),x.seed||'',[(lin.merged_from||[]).length?'merged from '+lin.merged_from.join(', '):'',lin.split_from?'split from '+lin.split_from:'',lin.note||''].filter(Boolean).join('; '),
+    return [L,x.id,x.title_en||'',x.brief_en||'',x.description_en||'',(x.refs||[]).join('; '),x.seed||'',[(lin.merged_from||[]).length?'merged from '+lin.merged_from.join(', '):'',lin.split_from?'split from '+lin.split_from:'',lin.note||''].filter(Boolean).join('; '),
       t?areaL(t.primary):'',t?areaL(t.secondary):'',...cr(t),
       x.ministry?minL(x.ministry.primary):'',x.ministry?(x.ministry.secondary||[]).map(minL).join('; '):'',x.ministry&&x.ministry.basis?String(x.ministry.basis).replace(/_/g,' '):'',...cr(x.ministry),
       r?r.value||'':'',r&&r.criteria?r.criteria.fiscal_impact||'':'',r&&r.criteria?r.criteria.beneficiaries||'':'',r&&r.criteria?r.criteria.nature||'':'',...cr(r),

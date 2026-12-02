@@ -114,6 +114,11 @@
    "version": "0.1.0 (size, deferral, counter)",
    "date": "30/11/2026",
    "change": "reference.json: size_scale (micro <50, small 50-500, medium 500-1000, large 1000-3000, flagship >=3000, EUR m, yearly gross on IN, computed by the reader) and 'counter' in csr_alignment_scale. measures[].deferral = classification record with value yes|partial|no (the measure is only a shift in time) and evidence. Pilot classifications of Arts 15-20 loaded (thematic, csr, deferral). Measure-level totals are gross (revenue/expenditure increases and decreases), not net."
+  },
+  {
+   "version": "0.1.0 (readability)",
+   "date": "30/11/2026",
+   "change": "Optional plain-language fields for the reader: measures[].brief_en (one-line summary), measures[].points_en (key points), and short_en (one-line reason) on thematic, ministry, csr and deferral classifications. The reader shows these on screen; rationale, confidence, review and lineage stay in the data and in the Excel export, not on screen. Legal history shown as the amended provision in track changes (red), with links to the bill paragraph and Normattiva."
   }
  ]
 }

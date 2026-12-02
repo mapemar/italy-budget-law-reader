@@ -1,6 +1,6 @@
 # Italy Budget Law Reader
 
-Static reader for the Italian Budget Law: article navigator, measure classification (thematic area, relevance, low-priority flag, 2026 CSRs) and Excel export of the financial effects for a macro-fiscal model. Built on the architecture of the EU Amendment Reader.
+Static reader for the Italian Budget Law. It opens on an overview of the package (revenue, expenditure, effect on the balance, main measures, effects by 2026 CSR, thematic area and ministry), then a plain-language fiche for each measure (thematic area, ministry, budget impact, size, timing, 2026 CSRs) with the amended provisions in track changes, and an article navigator. Excel export of the financial effects for a macro-fiscal model. Built on the architecture of the EU Amendment Reader.
 
 Measure classification for the macro-fiscal model (model category, ESA, IO channel, NACE Rev. 2) is shown as a **pilot** on 50 articles (spec v0, not yet reviewed): `data/model-classification-pilot.json`.
 

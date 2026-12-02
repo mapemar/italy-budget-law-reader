@@ -8749,8 +8749,15 @@
      "by": "A7/A9",
      "date": "28/11/2026",
      "note": "A5 high, A7 medium on confidence; primary, basis, secondary identical. Lower value kept."
-    }
-   }
+    },
+    "short_en": "Financed in the MEF budget."
+   },
+   "brief_en": "Extends to 2029 the special first-home mortgage guarantees for priority groups and large families, and adds EUR 200 million a year to the guarantee fund in 2028-2029.",
+   "points_en": [
+    "Guarantee of up to 80% of the loan for young couples, single parents, tenants of public housing (IACP) and people under 36 with an ISEE up to EUR 40,000: extended to 31 December 2029.",
+    "Reinforced guarantee of 80-90% for households with three or more children under 21: extended to the same date.",
+    "Fund endowment: +EUR 200 million in each of 2028 and 2029."
+   ]
   },
   {
    "law_id": "lb-2027",
@@ -8811,8 +8818,15 @@
      "by": "A7",
      "date": "28/11/2026",
      "note": "Independent A7 classification identical on primary, basis and secondary."
-    }
-   }
+    },
+    "short_en": "Named in the provision."
+   },
+   "brief_en": "Makes permanent the motor vehicle tax exemption for one low-power vehicle per person, compensates the regions, and adds an annual contribution for large families.",
+   "points_en": [
+    "Exemption for one insured vehicle per individual: a petrol or diesel car up to 80 kW, otherwise a petrol motorcycle, otherwise a moped. Permanent from 2027.",
+    "Regions and autonomous provinces compensated: EUR 2,293.5 million in 2027, rising to EUR 2,361.5 million a year from 2030.",
+    "Households with more than three children: annual INPS contribution equal to the tax on one 6-9 seat car (up to 133 kW), up to EUR 385.71; EUR 18.3 million a year."
+   ]
   },
   {
    "law_id": "lb-2027",
@@ -8878,8 +8892,16 @@
      "by": "A7",
      "date": "28/11/2026",
      "note": "Independent A7 classification identical on primary, basis and secondary."
-    }
-   }
+    },
+    "short_en": "Named in the provision."
+   },
+   "brief_en": "Extends to 2027 the higher rates of the seismic, energy-efficiency and home renovation deductions (36%, 50% for a main residence) and refinances the fund for efficient household appliances.",
+   "points_en": [
+    "Sismabonus, Ecobonus and Bonus casa: 36% (50% for a main residence) on up to EUR 96,000 per housing unit, instead of 30% and 36% under current law.",
+    "Ecobonus: one cumulative ceiling replaces the ceilings set for each type of work.",
+    "Bonus mobili: 50% on furniture for a renovated property, up to EUR 5,000.",
+    "Fund for energy-efficient large household appliances: +EUR 50 million in 2027."
+   ]
   },
   {
    "law_id": "lb-2027",
@@ -8909,7 +8931,8 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 independent re-check (areas_verification.md), A9 arbitration; area from the subject of the article"
-    }
+    },
+    "short_en": "A tax on financial transactions; fits no specific area."
    },
    "ministry": {
     "value": "MIN01",
@@ -8923,7 +8946,8 @@
      "by": "A7",
      "date": "28/11/2026",
      "note": "Independent A7 classification identical on primary, basis and secondary."
-    }
+    },
+    "short_en": "State tax; no ministry named in the text."
    },
    "relevance": null,
    "low_priority": null,
@@ -8946,7 +8970,8 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 verification (classification_verification.md), A9 arbitration"
-    }
+    },
+    "short_en": "No stated link with the tax-system recommendation; runs against CSR 3 on capital markets."
    },
    "profile": null,
    "legal_history": {
@@ -9066,8 +9091,15 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 verification, A9 arbitration"
-    }
-   }
+    },
+    "short_en": "Permanent rate increase."
+   },
+   "brief_en": "Doubles the financial transaction tax: 0.8% on share transfers and 0.08% on high-frequency trading.",
+   "points_en": [
+    "Share transfers: 0.4% to 0.8% of the transaction value (still halved on regulated markets).",
+    "High-frequency trading: 0.04% to 0.08%.",
+    "The rates had already doubled in 2026. Permanent."
+   ]
   },
   {
    "law_id": "lb-2027",
@@ -9098,7 +9130,8 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 independent re-check (areas_verification.md), A9 arbitration; area from the subject of the article"
-    }
+    },
+    "short_en": "Corporate income tax of non-commercial entities."
    },
    "ministry": {
     "value": "MIN01",
@@ -9112,7 +9145,8 @@
      "by": "A7",
      "date": "28/11/2026",
      "note": "Independent A7 classification identical on primary, basis and secondary."
-    }
+    },
+    "short_en": "State tax; no ministry named in the text."
    },
    "relevance": null,
    "low_priority": null,
@@ -9130,7 +9164,8 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 verification (classification_verification.md), A9 arbitration"
-    }
+    },
+    "short_en": "Cuts a tax expenditure, as CSR 1 asks."
    },
    "profile": null,
    "legal_history": {
@@ -9218,8 +9253,15 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 verification, A9 arbitration"
-    }
-   }
+    },
+    "short_en": "Permanent; 2027 is lower only because of the advance payment."
+   },
+   "brief_en": "From tax year 2027, banking foundations and other non-profit non-commercial entities pay corporate income tax (IRES) on 55% of the dividends they receive, instead of 50%.",
+   "points_en": [
+    "Share of dividends excluded from taxable income: 50% to 45%.",
+    "Applies to banking foundations and other entities pursuing activities of general interest on a non-profit basis.",
+    "Applies from the 2027 tax period, including the 2027 advance payment. Permanent."
+   ]
   },
   {
    "law_id": "lb-2027",
@@ -9251,7 +9293,8 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 independent re-check (areas_verification.md), A9 arbitration; area from the subject of the article"
-    }
+    },
+    "short_en": "Personal taxation of financial gains."
    },
    "ministry": {
     "value": "MIN01",
@@ -9265,7 +9308,8 @@
      "by": "A7",
      "date": "28/11/2026",
      "note": "Independent A7 classification identical on primary, basis and secondary."
-    }
+    },
+    "short_en": "Named in the provision."
    },
    "relevance": null,
    "low_priority": null,
@@ -9283,7 +9327,8 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 verification (classification_verification.md), A9 arbitration"
-    }
+    },
+    "short_en": "Plausible link with tax fairness (CSR 1), not stated."
    },
    "profile": null,
    "legal_history": {
@@ -9364,8 +9409,16 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 verification, A9 arbitration"
-    }
-   }
+    },
+    "short_en": "New permanent tax; part of the advances is refunded later."
+   },
+   "brief_en": "Introduces an exit tax on the unrealised financial gains of individuals who move their tax residence abroad.",
+   "points_en": [
+    "Applies to people resident in Italy for at least 6 of the last 10 years, with financial assets worth at least EUR 800,000.",
+    "Gains taxed at the ordinary rates (26%; Italian and white-list government bonds count for 48.08%).",
+    "Due within 180 days; can be deferred for 5 years (EU) or 10 years (countries with tax-cooperation agreements) against a 50% advance and a guarantee.",
+    "Applies to moves effective from 1 January 2027. Permanent."
+   ]
   },
   {
    "law_id": "lb-2027",
@@ -9400,7 +9453,8 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 independent re-check (areas_verification.md), A9 arbitration; area from the subject of the article"
-    }
+    },
+    "short_en": "Corporate taxation of banks and insurers."
    },
    "ministry": {
     "value": "MIN01",
@@ -9414,7 +9468,8 @@
      "by": "A7",
      "date": "28/11/2026",
      "note": "Independent A7 classification identical on primary, basis and secondary."
-    }
+    },
+    "short_en": "State tax; no ministry named in the text."
    },
    "relevance": null,
    "low_priority": null,
@@ -9432,7 +9487,8 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 verification (classification_verification.md), A9 arbitration"
-    }
+    },
+    "short_en": "Sector-specific rate change; no stated link with CSR 1."
    },
    "profile": null,
    "legal_history": {
@@ -9553,8 +9609,14 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 verification, A9 arbitration"
-    }
-   }
+    },
+    "short_en": "The 2027-2028 surtax is final revenue; the reserves ceiling brings revenue forward."
+   },
+   "brief_en": "Raises corporate income tax on banks, financial intermediaries and insurers by 3 points in 2027-2028, and raises the ceiling on the tax on life-insurance reserves.",
+   "points_en": [
+    "Banks and intermediaries: IRES surtax 3.5% to 6.5% (total rate 30.5%). Insurers: new 3-point surtax (total 27%). EUR 200,000 deduction. 2027-2028 only.",
+    "Tax on life-insurance reserves: ceiling raised from 1.25% to 1.285% of reserves. Permanent."
+   ]
   },
   {
    "law_id": "lb-2027",
@@ -9598,7 +9660,8 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 independent re-check (areas_verification.md), A9 arbitration; area from the subject of the article"
-    }
+    },
+    "short_en": "Business taxation of the financial and energy sectors."
    },
    "ministry": {
     "value": "MIN01",
@@ -9612,7 +9675,8 @@
      "by": "A7",
      "date": "28/11/2026",
      "note": "Independent A7 classification identical on primary, basis and secondary."
-    }
+    },
+    "short_en": "State tax; no ministry named in the text."
    },
    "relevance": null,
    "low_priority": null,
@@ -9630,7 +9694,8 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 verification (classification_verification.md), A9 arbitration"
-    }
+    },
+    "short_en": "Sector-specific tax base change; no stated link with CSR 1."
    },
    "profile": null,
    "legal_history": {
@@ -9918,8 +9983,15 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 verification, A9 arbitration"
-    }
-   }
+    },
+    "short_en": "Mostly lasting; advertising costs are only spread over three years."
+   },
+   "brief_en": "Narrows tax deductions for banks, insurers and energy companies: administrative costs under IRAP, advertising expenses and interest.",
+   "points_en": [
+    "IRAP: deductible share of administrative expenses and depreciation for banks and insurers 90% to 30%, with a EUR 90,000 deduction. Permanent.",
+    "Advertising expenses of financial intermediaries and energy companies deducted over three years instead of one.",
+    "Interest expense of financial intermediaries: deductible share for 2027 97% to 96%."
+   ]
   },
   {
    "law_id": "lb-2027",
@@ -9951,7 +10023,8 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 independent re-check (areas_verification.md), A9 arbitration; area from the subject of the article"
-    }
+    },
+    "short_en": "Corporate taxation of the financial sector."
    },
    "ministry": {
     "value": "MIN01",
@@ -9965,7 +10038,8 @@
      "by": "A7",
      "date": "28/11/2026",
      "note": "Independent A7 classification identical on primary, basis and secondary."
-    }
+    },
+    "short_en": "State tax; no ministry named in the text."
    },
    "relevance": null,
    "low_priority": null,
@@ -9983,7 +10057,8 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 verification (classification_verification.md), A9 arbitration"
-    }
+    },
+    "short_en": "Helps financing in 2027 (CSR 1 net expenditure path); a timing measure."
    },
    "profile": null,
    "legal_history": {
@@ -10307,8 +10382,15 @@
      "by": "A7/A9",
      "date": "29/11/2026",
      "note": "A5 analyst, A7 verification, A9 arbitration"
-    }
-   }
+    },
+    "short_en": "Moves deductions from 2027 to 2028-2029."
+   },
+   "brief_en": "Postpones to 2028-2029 the 2027 tax deductions of banks and insurers linked to deferred tax assets, and limits the use of past losses against the higher 2027 income.",
+   "points_en": [
+    "Deductions due in 2027 moved in full to 2028-2029: loan losses, goodwill and other intangibles, IFRS 9 adjustments (current law already moves part of them).",
+    "Share of the higher 2027 income that can be offset by past losses and ACE surplus: 42% to 25%.",
+    "Applies from the 2027 advance payment."
+   ]
   },
   {
    "law_id": "lb-2027",
@@ -10349,12 +10431,20 @@
      "by": "A7",
      "date": "28/11/2026",
      "note": "Independent A7 classification identical on primary, basis and secondary."
-    }
+    },
+    "short_en": "State tax; no ministry named in the text."
    },
    "relevance": null,
    "low_priority": null,
    "csr": null,
-   "profile": null
+   "profile": null,
+   "brief_en": "Reopens for 2027 the preferential regimes for assigning business assets to shareholders, converting into simple partnerships and removing property from sole proprietors' business assets.",
+   "points_en": [
+    "Assignment or sale of assets to shareholders, or conversion into a simple partnership, by 30 September 2027: substitute tax of 8% (10.5% for non-operating companies); cancelled tax-suspended reserves taxed at 13%.",
+    "Registration tax halved; mortgage and cadastral taxes at a fixed amount.",
+    "Sole proprietors: removal of business property between 1 January and 31 May 2027, with an 8% substitute tax.",
+    "Last reopened by the 2026 Budget Law."
+   ]
   },
   {
    "law_id": "lb-2027",
@@ -10395,12 +10485,20 @@
      "by": "A7",
      "date": "28/11/2026",
      "note": "Independent A7 classification identical on primary, basis and secondary."
-    }
+    },
+    "short_en": "State tax; no ministry named in the text."
    },
    "relevance": null,
    "low_priority": null,
    "csr": null,
-   "profile": null
+   "profile": null,
+   "brief_en": "Lets companies revalue the business real estate in their 2025 accounts against substitute taxes.",
+   "points_en": [
+    "Higher values recognised for tax from the third year: substitute tax of 8% (depreciable property) or 4% (other property).",
+    "The revaluation reserve can be freed with a 10% substitute tax.",
+    "Paid in one instalment, by 30 June 2027 for calendar-year taxpayers.",
+    "Companies using international accounting standards may realign the tax values of the same property."
+   ]
   },
   {
    "law_id": "lb-2027",
@@ -10437,12 +10535,19 @@
      "by": "A7",
      "date": "28/11/2026",
      "note": "Independent A7 classification identical on primary, basis and secondary."
-    }
+    },
+    "short_en": "State tax; no ministry named in the text."
    },
    "relevance": null,
    "low_priority": null,
    "csr": null,
-   "profile": null
+   "profile": null,
+   "brief_en": "Raises IRAP for energy companies by 3 points in each of 2027, 2028 and 2029.",
+   "points_en": [
+    "Concerns oil and gas extraction, electricity, gas distribution, energy trading and gas pipelines (Annex 2).",
+    "Standard rate 3.9% to 8.9% in 2027 (replacing the existing 2-point increase) and 6.9% in 2028-2029.",
+    "Companies may not pass the higher tax on to prices or tariffs."
+   ]
   },
   {
    "law_id": "lb-2027",
@@ -10482,12 +10587,19 @@
      "by": "A7",
      "date": "28/11/2026",
      "note": "Independent A7 classification identical on primary, basis and secondary."
-    }
+    },
+    "short_en": "State tax; no ministry named in the text."
    },
    "relevance": null,
    "low_priority": null,
    "csr": null,
-   "profile": null
+   "profile": null,
+   "brief_en": "Agents and sales representatives can deduct more of the cost of battery-electric and hybrid vehicles.",
+   "points_en": [
+    "Deductible share of costs: 80% to 90%.",
+    "Ceiling on the purchase cost: EUR 25,822.84 to EUR 35,000.",
+    "Other vehicles unchanged. Permanent."
+   ]
   },
   {
    "law_id": "lb-2027",
@@ -10525,12 +10637,19 @@
      "by": "A7",
      "date": "28/11/2026",
      "note": "Independent A7 classification identical on primary, basis and secondary."
-    }
+    },
+    "short_en": "State tax; no ministry named in the text."
    },
    "relevance": null,
    "low_priority": null,
    "csr": null,
-   "profile": null
+   "profile": null,
+   "brief_en": "In 2027, raises the extra deduction on the cost of new permanent hires: 80% for working mothers and 40% for people under 36.",
+   "points_en": [
+    "Currently the increase is 20%.",
+    "Available to businesses and professionals that increase their permanent workforce.",
+    "2027 only; the effect is felt at the 2028 tax payment."
+   ]
   },
   {
    "law_id": "lb-2027",
@@ -10563,12 +10682,19 @@
      "by": "A7",
      "date": "28/11/2026",
      "note": "Independent A7 classification identical on primary, basis and secondary."
-    }
+    },
+    "short_en": "Financed in the MEF budget."
    },
    "relevance": null,
    "low_priority": null,
    "csr": null,
-   "profile": null
+   "profile": null,
+   "brief_en": "Raises the spending limits of the ZES unica investment tax credit in the South: EUR 2,400 million in 2027 and EUR 1,250 million in 2028.",
+   "points_en": [
+    "2027: EUR 1,000 million to EUR 2,400 million. 2028: EUR 750 million to EUR 1,250 million.",
+    "Credit for capital goods in the assisted areas of the South, Marche and Umbria.",
+    "The measure is to be assessed in the spending review plans."
+   ]
   }
  ],
  "fiscal_rows": [
