@@ -2,6 +2,8 @@
 
 Static reader for the Italian Budget Law: article navigator, measure classification (thematic area, relevance, low-priority flag, 2026 CSRs) and Excel export of the financial effects for a macro-fiscal model. Built on the architecture of the EU Amendment Reader.
 
+Measure classification for the macro-fiscal model (model category, ESA, IO channel, NACE Rev. 2) is shown as a **pilot** on 50 articles (spec v0, not yet reviewed): `data/model-classification-pilot.json`.
+
 ## Structure
 
 - `index.html` — the application (self-contained HTML/JS; SheetJS for the Excel export)

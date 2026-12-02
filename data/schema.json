@@ -104,6 +104,16 @@
    "version": "0.1.0 (legal history)",
    "date": "24/11/2026",
    "change": "Added optional measures[].legal_history and the Legal history panel in the reader (pilot on Articles 15-20)."
+  },
+  {
+   "version": "0.1.0 (ministry, totals, signs)",
+   "date": "28/11/2026",
+   "change": "source_totals entries may carry optional perimeter ('rows' = comparable with the sum of fiscal_rows; 'manovra' = whole-package context) and line_key; QA reconciles only perimeter 'rows' using the signed sum (E added, S subtracted). Ministry classifications loaded for the 15 measures; uncertainties MN01-MN10, MN101-MN108 (stage 'ministry'). Sign rule U034 resolved."
+  },
+  {
+   "version": "0.1.0 (size, deferral, counter)",
+   "date": "30/11/2026",
+   "change": "reference.json: size_scale (micro <50, small 50-500, medium 500-1000, large 1000-3000, flagship >=3000, EUR m, yearly gross on IN, computed by the reader) and 'counter' in csr_alignment_scale. measures[].deferral = classification record with value yes|partial|no (the measure is only a shift in time) and evidence. Pilot classifications of Arts 15-20 loaded (thematic, csr, deferral). Measure-level totals are gross (revenue/expenditure increases and decreases), not net."
   }
  ]
 }

@@ -15,13 +15,15 @@
    2029
   ],
   "unit_default": "EUR million",
-  "sign_convention": "da verificare in fase di estrazione del prospetto",
+  "sign_convention": "Prospetto: E rows = change in revenue, S rows = change in expenditure; effect on the balance = E - S (positive = improvement) in SNF, FAB and IN. Verified 28/11/2026 against RT, VQ and Allegato Tab. 2.1-4 (work/signs/sign_rule_check.md).",
   "out_of_scope": [
    "Allegati",
    "Tabelle A e B",
    "Quadri generali riassuntivi",
    "Sezione II - Stati di previsione (Tomo II del 3174-bis)"
-  ]
+  ],
+  "reconciliation_tolerance": 0.5,
+  "reconciliation_note": "Sum of fiscal rows (E/S=S subtracted) vs SALDO (Sezione I) of the prospetto closing block (S3, p. 464); tolerance 0.5 for one-decimal rounding of 407 rows. Allegato totals (S5) include Section II, retroazione and interest and are shown as context only."
  },
  "sources": [
   {
@@ -63,6 +65,16 @@
    "retrieved": "23/11/2026",
    "status": "extract",
    "note": "Dal DDL 3174 originale, non ripubblicata sotto 3174-bis (vedi S3). Usata per motivare i confini delle misure (merge/split) e la descrizione canonica, non per i valori del prospetto (quelli vengono solo da S3)."
+  },
+  {
+   "id": "S5",
+   "kind": "summary_table",
+   "label_it": "A.C. 3174, Allegato - Nota tecnico-illustrativa al disegno di legge di bilancio 2027-2029, Tabelle 2.1-1, 2.1-2, 2.1-3 (pp. 24-25 stampate)",
+   "label_en": "AC 3174, Annex - Technical-explanatory note to the 2027-2029 budget bill, Tables 2.1-1, 2.1-2, 2.1-3 (printed pp. 24-25)",
+   "url": null,
+   "retrieved": "28/11/2026",
+   "status": "extract",
+   "note": "Totali di manovra per saldo; fonte dichiarata dalla tabella: prospetto riepilogativo. Usati solo per la riconciliazione (QA); i totali possono non coincidere con la somma delle componenti per arrotondamenti."
   }
  ],
  "articles": [
@@ -8724,7 +8736,21 @@
    "relevance": null,
    "low_priority": null,
    "csr": null,
-   "profile": null
+   "profile": null,
+   "ministry": {
+    "value": "MIN01",
+    "primary": "MIN01",
+    "secondary": [],
+    "basis": "funded_in_state_budget",
+    "rationale": "Article 2 acts on one instrument, the Fondo di garanzia per la prima casa (Law 147/2013, Article 1(48)(c)): A2-p1 and A2-p2 extend its special coverage regimes to 31 December 2029 and A2-p3 increases its endowment by EUR 200 million in each of 2028 and 2029. The text names no ministry. The explanatory report (RI p. 85) and VQ I (p. 8) state that the fund was established at ('istituito presso') the Ministry of Economy and Finance, and the MEF stato di previsione (Tomo II, Tabella n. 2, pp. 105-106, programme 'Politiche abitative e riqualificazione periferie (19.1)', azione 'Politiche abitative') carries Section I effects of EUR 200 million in 2028 and 2029, matching F0001. The provision therefore allocates resources to MEF appropriations without naming MEF (funded_in_state_budget); three concordant official sources and no contrary evidence justify high confidence. No other ministry is given a role, so no secondary.",
+    "confidence": "medium",
+    "review": {
+     "status": "reviewed",
+     "by": "A7/A9",
+     "date": "28/11/2026",
+     "note": "A5 high, A7 medium on confidence; primary, basis, secondary identical. Lower value kept."
+    }
+   }
   },
   {
    "law_id": "lb-2027",
@@ -8769,7 +8795,24 @@
    "relevance": null,
    "low_priority": null,
    "csr": null,
-   "profile": null
+   "profile": null,
+   "ministry": {
+    "value": "MIN01",
+    "primary": "MIN01",
+    "secondary": [
+     "MIN09",
+     "MIN03"
+    ],
+    "basis": "named_in_provision",
+    "rationale": "Article 3 has two components. (1) Paragraphs 1-9 make permanent the exemption from the motor vehicle tax, in almost all cases a tax of the regions and autonomous provinces (VQ I p. 17), and grant them a compensatory transfer of EUR 2,293.5 million in 2027 rising to EUR 2,361.5 million a year from 2030. (2) Paragraphs 10-14 introduce a contribution for large families of EUR 18.342 million a year. Component (1) carries almost all the financial effects and determines competence at State level: A3-p8 provides that the amount due to each region is set by decree of the Minister of Economy and Finance, after hearing the State-Regions Conference, as the RT confirms (p. 215), and the 2028-2029 transfers appear among the Section I effects of the MEF stato di previsione (Tomo II, Tabella n. 2, p. 68, azione 'Interventi di settore a favore delle Regioni'). The exemption itself is applied by the taxing regions with data from the PRA operator, both outside the 15. Secondary under rule 1: MIN09, which supplies the data on mopeds and insurance for the exemption (A3-p6) and the data for the contribution to INPS (A3-p12), and adopts the implementing decree of the contribution (A3-p13); MIN03, which co-signs that decree ('di concerto', A3-p13). INPS, which grants the contribution (A3-p12), concerns only component (2) and adds no further ministry.",
+    "confidence": "high",
+    "review": {
+     "status": "reviewed",
+     "by": "A7",
+     "date": "28/11/2026",
+     "note": "Independent A7 classification identical on primary, basis and secondary."
+    }
+   }
   },
   {
    "law_id": "lb-2027",
@@ -8818,7 +8861,25 @@
    "relevance": null,
    "low_priority": null,
    "csr": null,
-   "profile": null
+   "profile": null,
+   "ministry": {
+    "value": "MIN01",
+    "primary": "MIN01",
+    "secondary": [
+     "MIN02",
+     "MIN09",
+     "MIN08"
+    ],
+    "basis": "named_in_provision",
+    "rationale": "Article 4 combines the 2027 extension of four personal income tax deductions, re-enacted as new Articles 360-bis to 360-quater of the income tax code (d.lgs. 117/2026; A4-p1), with the refinancing of the fund for energy-efficient household appliances (A4-p2). The deductions determine implementation competence: they account for 20 of the 21 summary-table rows (F0010-F0029; for example IRPEF -785.1 million in 2028 for the Bonus casa, F0020) against EUR 50 million in 2027 for the fund (F0030), and the RT estimates them from income tax returns (pp. 217-220). The deduction is granted under Article 17 of the code and the implementing rules of the Minister of Finance decree 41/1998, and new Article 360-ter(7) empowers the Minister of Economy and Finance, in agreement with MIMIT, to adopt further implementing provisions. MEF is thus named in A4-p1, but only for the Ecobonus; the Sismabonus and Bonus casa name no ministry and follow the same tax mechanism, hence medium confidence. Secondary roles assigned by the text (rule 1): MIN02, lead on the decrees on ENEA controls and on technical requirements (Article 360-ter(9) and (11)) and on the appliance-fund decree (A4-p2), with the fund in its stato di previsione (cap. 7364); MIN09, decree on seismic risk classification guidelines (Article 360-bis(8)) and concerto under Article 360-ter(11); MIN08, concerto under Article 360-ter(11). ENEA (controls and monitoring) is outside the 15.",
+    "confidence": "medium",
+    "review": {
+     "status": "reviewed",
+     "by": "A7",
+     "date": "28/11/2026",
+     "note": "Independent A7 classification identical on primary, basis and secondary."
+    }
+   }
   },
   {
    "law_id": "lb-2027",
@@ -8837,11 +8898,56 @@
     "split_from": null,
     "note": "Seeded from F0108 (summary table, p. 426), which covers the rate on share transfers in Article 42(1) of Legislative Decree 174/2024 (Article 15(1)(a)). Article 15(1)(b), the rate of the high-frequency trading tax in Article 46(1), has no row and no quantification and was kept in this measure: the explanatory report presents the two changes as one intervention, the second keeping a consistent ratio between types of transaction (AC 3174, Tomo I, pp. 96-97); the Technical Report treats the article as one provision and quantifies it only on the 2026 revenue forecast for the tax on share transfers, tax code 4058 (p. 234); the dossier presents both increases and attributes the revenue to the increase from 0.4% to 0.8% (vol. I, p. 82). Taxpayer, halved rate and 2026 increase from the dossier (vol. I, p. 84). See U012."
    },
-   "thematic": null,
-   "ministry": null,
+   "thematic": {
+    "value": "TA13",
+    "primary": "TA13",
+    "secondary": "TA12",
+    "rationale": "A15-p1 only raises the two rates of the financial transaction tax in the consolidated act on minor State taxes (Legislative Decree 174/2024, Arts 42(1) and 46(1)): 0.4%→0.8% on share transfers, 0.04%→0.08% on high-frequency trading. A tax on transactions, not on income or production: no subject area in TA01-TA11 fits, hence TA13. TA12: wholly revenue-raising (RT p. 234: EUR 1,380 million a year).",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 independent re-check (areas_verification.md), A9 arbitration; area from the subject of the article"
+    }
+   },
+   "ministry": {
+    "value": "MIN01",
+    "primary": "MIN01",
+    "secondary": [],
+    "basis": "competence_inferred",
+    "rationale": "A15-p1 doubles the rates of the financial transaction tax by amending Articles 42(1) and 46(1) of the consolidated act on minor State taxes ('testo unico dei tributi erariali minori', d.lgs. 174/2024). It names no ministry or implementing body and allocates no resources: the only row is tax revenue (F0108), quantified by the RT on the 2026 revenue forecast for tax code 4058 (p. 234; VQ I pp. 96-98). Competence follows from the subject matter, a State tax: the regulation of the tax system and the assessment activity of the Agenzia delle entrate are programmes of the MEF stato di previsione (Tomo II, Tabella n. 2, programme 29.1, pp. 27-28; programme 29.10, p. 52). Under rule 3 the tax administration is assigned to MEF. Basis competence_inferred; confidence capped at medium.",
+    "confidence": "medium",
+    "review": {
+     "status": "reviewed",
+     "by": "A7",
+     "date": "28/11/2026",
+     "note": "Independent A7 classification identical on primary, basis and secondary."
+    }
+   },
    "relevance": null,
    "low_priority": null,
-   "csr": null,
+   "csr": {
+    "value": "weak_or_absent",
+    "primary": {
+     "csr": "CSR2026-1",
+     "sub": "CSR2026-1.5"
+    },
+    "secondary": [
+     {
+      "csr": "CSR2026-3",
+      "sub": "CSR2026-3.5"
+     }
+    ],
+    "rationale": "Rate change on a specific product (1.5 boundary note); A15-p1, the RT (p. 234) and the ER (pp. 96-97) state no link with “make the tax system more conducive to sustainable growth, while ensuring fairness” (rec. 1). Secondary CSR CSR2026-3.5, alignment counter: Raises the tax on share transactions, while rec. 3 asks to “Promote the mobilization of savings, capital markets' expansion” (rec. 3) and recital 27 to increase market “depth and liquidity … by supporting demand”; VQ p. 98 asks about effects on volumes. Direction only, not effectiveness.",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 verification (classification_verification.md), A9 arbitration"
+    }
+   },
    "profile": null,
    "legal_history": {
     "status": "partial",
@@ -8949,6 +9055,18 @@
      }
     ],
     "note": "Article 15 amends the testo unico dei tributi erariali minori (d.lgs. 174/2024), not Law 228/2012, whose commi 491 and 495 apply until 31 December 2026."
+   },
+   "deferral": {
+    "value": "no",
+    "rationale": "Permanent rate increase; nothing is moved between years.",
+    "evidence": "A15-p1 replaces the rates with no time limit; RT p. 234: EUR 1,380 million a year from 2027 (100% of the 2026 forecast for tax code 4058); F0108: 1,380.0 in each year and balance; VQ pp. 96-98.",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 verification, A9 arbitration"
+    }
    }
   },
   {
@@ -8969,11 +9087,51 @@
     "split_from": null,
     "note": "Seeded from F0109 (summary table, p. 426), which cites Article 16(1); refs extended to paragraph 2 (advance payment for the 2027 tax period), whose effect is included in the 2027 value: the Technical Report computes the cash effect with a 75% IRES advance because the rule applies from the 2027 tax period and to its advance (AC 3174, Tomo I, p. 235). Entities concerned and origin of the relief from the explanatory report (p. 97), the Technical Report (p. 235) and the dossier (vol. I, p. 86). See U013 and U019."
    },
-   "thematic": null,
-   "ministry": null,
+   "thematic": {
+    "value": "TA02",
+    "primary": "TA02",
+    "secondary": "TA12",
+    "rationale": "A16-p1 changes Art. 153(2) TUIR: share of dividends excluded from the IRES base of non-commercial entities, 50%→45% (taxable 50%→55%). Corporate income tax of non-commercial entities.",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 independent re-check (areas_verification.md), A9 arbitration; area from the subject of the article"
+    }
+   },
+   "ministry": {
+    "value": "MIN01",
+    "primary": "MIN01",
+    "secondary": [],
+    "basis": "competence_inferred",
+    "rationale": "A16-p1 reduces from 50% to 45% the share of profits excluded from the IRES base of non-commercial entities, including banking foundations, by amending Article 153(2) of the income tax code (d.lgs. 117/2026); A16-p2 regulates the 2027 advance. No ministry or body is named and no resources are allocated (F0109, IRES revenue). The RT estimates the effect from the 2025 returns of non-commercial entities with the IRES microsimulation model (p. 235; VQ I p. 99). As a State income tax measure it falls to MEF, whose stato di previsione carries the regulation of the tax system and the Agenzia delle entrate's assessment activity (Tomo II, Tabella n. 2, pp. 27-28 and 52); rule 3 applied to the tax administration. Basis competence_inferred; confidence capped at medium.",
+    "confidence": "medium",
+    "review": {
+     "status": "reviewed",
+     "by": "A7",
+     "date": "28/11/2026",
+     "note": "Independent A7 classification identical on primary, basis and secondary."
+    }
+   },
    "relevance": null,
    "low_priority": null,
-   "csr": null,
+   "csr": {
+    "value": "explicit",
+    "primary": {
+     "csr": "CSR2026-1",
+     "sub": "CSR2026-1.7"
+    },
+    "secondary": [],
+    "rationale": "A16-p1 cuts the partial exclusion of dividends from the IRES base, which the ER (p. 97) and the F0109 label describe as a relief ('agevolazione') being reduced: direct action on “reducing remaining tax expenditures” (rec. 1).",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 verification (classification_verification.md), A9 arbitration"
+    }
+   },
    "profile": null,
    "legal_history": {
     "status": "complete",
@@ -9049,6 +9207,18 @@
      }
     ],
     "note": "The bill amends the new testo unico of income taxes (d.lgs. 117/2026), not the old TUIR. Text after the bill derived by applying Article 16(1) to the Normattiva text."
+   },
+   "deferral": {
+    "value": "no",
+    "rationale": "Permanent narrowing of the relief; the lower 2027 value reflects collection of the same liability through a 75% advance, not a deferral.",
+    "evidence": "A16-p1 (no time limit) and A16-p2 (2027 advance computed on the new rule); RT p. 235: about EUR 21.5 million a year on an accrual basis, cash 16.1 / 21.5 / 21.5 and 21.5 from 2030; F0109.",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 verification, A9 arbitration"
+    }
    }
   },
   {
@@ -9070,11 +9240,51 @@
     "split_from": null,
     "note": "Seeded from F0110 (revenue) and F0111 (refunds; same label with the suffix 'rimborsi'), summary table p. 426, both citing Article 17(1). The Technical Report quantifies them as one measure: advance payments from 2027 and refunds of about half of the advances from 2032, after the five-year deferral period for transfers within the EU, so F0111 is blank in 2027-2029 (AC 3174, Tomo I, pp. 235-236). Refs extended to paragraph 2, the application date, which together with the 180-day payment term explains the lower 2027 value (Technical Report, p. 236). Content from the bill text (Article 307-bis(1)-(8)), the explanatory report (pp. 97-99) and the dossier (vol. I, pp. 87-92). See U014 and U019."
    },
-   "thematic": null,
-   "ministry": null,
+   "thematic": {
+    "value": "TA01",
+    "primary": "TA01",
+    "secondary": "TA12",
+    "rationale": "A17-p1 adds Art. 307-bis TUIR: exit tax on income from financial assets (Art. 76(1)(d)-(i)) of individuals who move tax residence abroad after at least six of the last ten years of residence. Personal taxation.",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 independent re-check (areas_verification.md), A9 arbitration; area from the subject of the article"
+    }
+   },
+   "ministry": {
+    "value": "MIN01",
+    "primary": "MIN01",
+    "secondary": [],
+    "basis": "named_in_provision",
+    "rationale": "A17-p1 inserts Article 307-bis (exit taxation of non-business taxpayers transferring their tax residence abroad) in the income tax code; its paragraph 8 provides that 'Con decreto del Ministro dell'economia e delle finanze sono stabilite le disposizioni per l'attuazione del presente articolo'. The provision thus names MEF as the implementing authority. A17-p2 only sets the start date (losses of residence effective from 1 January 2027). The rows are tax revenue and refunds (F0110, F0111; RT pp. 235-236; VQ I pp. 100-103). No other ministry has a role.",
+    "confidence": "high",
+    "review": {
+     "status": "reviewed",
+     "by": "A7",
+     "date": "28/11/2026",
+     "note": "Independent A7 classification identical on primary, basis and secondary."
+    }
+   },
    "relevance": null,
    "low_priority": null,
-   "csr": null,
+   "csr": {
+    "value": "indirect",
+    "primary": {
+     "csr": "CSR2026-1",
+     "sub": "CSR2026-1.5"
+    },
+    "secondary": [],
+    "rationale": "New levy (1.5 boundary note) on financial income accrued during residence (A17-p1; ER p. 97): plausible but unstated link with “while ensuring fairness” (rec. 1).",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 verification (classification_verification.md), A9 arbitration"
+    }
+   },
    "profile": null,
    "legal_history": {
     "status": "complete",
@@ -9143,6 +9353,18 @@
      }
     ],
     "note": "Insertion of a new chapter and article: text_before_it is null by nature (no provision existed); text_after_it is the inserted text as printed in the bill."
+   },
+   "deferral": {
+    "value": "partial",
+    "rationale": "Lasting part: the new tax, 3.37 a year net from 2032. Timing part: the refundable share of the 50% advance paid under the deferral option (Art. 307-bis(6): refunded where assets are not disposed of within the deferral period); the RT assumes half of the advances, −3.37 a year from 2032, outside 2027-2029 (p. 236).",
+    "evidence": "Art. 307-bis(4)-(6) inserted by A17-p1; RT p. 236: advances 3.37 / 6.74 / 6.74, refunds −3.37 a year from 2032, net 3.37 from 2032; F0111 (refunds) blank in 2027-2029; VQ pp. 103-104.",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 verification, A9 arbitration"
+    }
    }
   },
   {
@@ -9167,11 +9389,51 @@
     "split_from": null,
     "note": "Article-level rule (24/11/2026): one article, one measure. Combines M012, M013 (earlier seeded separately; evidence per component follows). [M012] Merged at seeding (no ID assigned or retired): F0112 (financial intermediaries and Bank of Italy, Article 86(2); summary table p. 426) and F0113 (insurance and reinsurance companies, Article 86(1); p. 427), both citing Article 18(1). Both rows derive from one new article (362-bis) that applies the same three-point increase for the same two tax periods, with common rules on deferred tax assets, the EUR 200,000 deduction and the advance (paragraphs 4-6); paragraph 3 (group taxation and transparency) applies only to the insurers' surtax under paragraph 2. The Technical Report quantifies the two groups separately and adds them into the effects of the provision, EUR 783.7 million in 2027 and 694.6 million in 2028 (AC 3174, Tomo I, p. 237); the dossier presents paragraph 1 as one surtax for the financial and insurance sectors (vol. I, pp. 93-94). Unlike Article 4 (M004-M007), the two groups are not set out in separate articles; they differ in taxpayers and in the rate to which the three points are added (Article 86(2) surtax; Article 86(1) rate). Rates and scope from the explanatory report (pp. 99-101), the Technical Report (p. 237) and the dossier (vol. I, pp. 93-103). See U015. [M013] Seeded from F0114 (summary table, p. 427), which cites Article 18(2). Kept separate from M012: different tax, legal basis (Article 52(1) of Legislative Decree 33/2025), taxpayers (insurers with life business) and duration (permanent). Mechanism and timing from the Technical Report, which imputes the effects to the year after that of the reserves because the tax is paid with the income tax balance (AC 3174, Tomo I, p. 238), the explanatory report (p. 101) and the dossier (vol. I, pp. 103-105)."
    },
-   "thematic": null,
-   "ministry": null,
+   "thematic": {
+    "value": "TA02",
+    "primary": "TA02",
+    "secondary": "TA12",
+    "rationale": "A18-p1 adds Art. 362-bis TUIR: IRES surtax +3 points for the financial sector for two tax periods; A18-p2 raises from 1.25% to 1.285% of the reserves the ceiling on unused credit plus tax due (the 0.50% rate is unchanged; RT p. 238) (D.Lgs. 33/2025, Art. 52). Corporate taxation of banks and insurers.",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 independent re-check (areas_verification.md), A9 arbitration; area from the subject of the article"
+    }
+   },
+   "ministry": {
+    "value": "MIN01",
+    "primary": "MIN01",
+    "secondary": [],
+    "basis": "competence_inferred",
+    "rationale": "Article 18 contains two State tax measures: the three-point IRES surtax for financial intermediaries, the Bank of Italy and insurers in 2027-2028 (new Article 362-bis of the income tax code, A18-p1) and the higher ceiling on the tax on life-insurance mathematical reserves (Article 52(1) of the consolidated act on tax payments and collection, d.lgs. 33/2025, A18-p2). Both are revenue measures of the same nature (F0112-F0114), so no split of competence arises under rule 4; neither names a ministry or body. The RT quantifies the surtax on IRES data (with the IRES microsimulation model for insurers) and the reserves tax on the RQ section of the 2025 company returns (pp. 237-238; VQ I pp. 104-111). Competence: MEF, through its tax-system and Agenzia delle entrate programmes (Tomo II, Tabella n. 2, pp. 27-28 and 52); rule 3 applied. Basis competence_inferred; confidence capped at medium.",
+    "confidence": "medium",
+    "review": {
+     "status": "reviewed",
+     "by": "A7",
+     "date": "28/11/2026",
+     "note": "Independent A7 classification identical on primary, basis and secondary."
+    }
+   },
    "relevance": null,
    "low_priority": null,
-   "csr": null,
+   "csr": {
+    "value": "weak_or_absent",
+    "primary": {
+     "csr": "CSR2026-1",
+     "sub": "CSR2026-1.5"
+    },
+    "secondary": [],
+    "rationale": "Rate change on a specific sector (1.5 boundary note); A18-p1, the RT (p. 237) and the ER (pp. 99-101) state no link with “make the tax system more conducive to sustainable growth, while ensuring fairness” (rec. 1).",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 verification (classification_verification.md), A9 arbitration"
+    }
+   },
    "profile": null,
    "legal_history": {
     "status": "partial",
@@ -9280,6 +9542,18 @@
      }
     ],
     "note": "Article 18 amends two different testi unici: the income tax testo unico (d.lgs. 117/2026; paragraph 1, insertion of art. 362-bis, which raises rates set in art. 86 by reference) and the testo unico on payments and collection (d.lgs. 33/2025; paragraph 2)."
+   },
+   "deferral": {
+    "value": "partial",
+    "rationale": "Lasting part: the 2027-2028 surtax, definitively due and not reversed, although temporary. Timing part: A18-p2, as the tax on life reserves becomes a credit against later withholding and substitute taxes on policy yields, so the higher ceiling brings revenue forward.",
+    "evidence": "Art. 362-bis(1)-(2) inserted by A18-p1; RT p. 237: 783.7 / 694.6 / 0.0; RT p. 238: the tax paid is a credit usable against withholding and substitute taxes on life-insurance yields, effects 258.0 / 9.8 / 3.7 and 0.0 from 2030; VQ p. 111 asks how far the estimate accounts for the later use of these credits.",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 verification, A9 arbitration"
+    }
    }
   },
   {
@@ -9313,11 +9587,51 @@
     "split_from": null,
     "note": "Article-level rule (24/11/2026): one article, one measure. Combines M014, M015, M016 (earlier seeded separately; evidence per component follows). [M014] Seeded from F0115-F0117 (summary table, p. 427), which cite Article 19(1)-(2): the IRAP effect on the borrowing requirement and net borrowing (F0115), its counterpart in the net balance to be financed, recorded on the expenditure side (F0116, as F0013 in M004; see U001), and the induced IRES loss (F0117). The Technical Report quantifies banks and insurers separately and gives their total, which matches the rows (AC 3174, Tomo I, pp. 238-241); the summary table does not split the two sectors. Refs extended to paragraph 4 (advance payments), whose effect the Technical Report includes from 2027 (p. 240). Scope and exclusions from the explanatory report (pp. 101-102) and the dossier (vol. I, pp. 106-111). See U016 and U019. [M015] Merged at seeding (no ID assigned or retired): F0118 (financial intermediaries) and F0119 (energy sector), both citing Article 19(3) (summary table, p. 427). Both derive from the single new paragraph 17-bis of Article 118, which applies the same rule to both groups; the Technical Report quantifies each group and then gives the overall cash effects 'of the measure' (AC 3174, Tomo I, pp. 241-242). Refs extended to paragraph 4, under which the effects already arise on the 2027 advance (Technical Report, pp. 241-242; dossier, vol. I, p. 114). The energy perimeter of Table 1 to Decree-Law 21/2026 includes refining (ATECO 19.2) and is therefore wider than that of the IRAP increase in Article 21 (Annex 2 to the bill), which excludes it (dossier, vol. I, p. 131). See U017 and U019. ATECO codes from the explanatory report (p. 102) and the dossier (vol. I, pp. 112-113); the bill text refers only to Table 1 annexed to Decree-Law 21/2026. [M016] Seeded from F0120 (IRES), F0121 (IRAP) and F0122 (IRAP counterpart in the net balance to be financed, expenditure side), summary table pp. 427-428, which cite Article 19(5). Kept separate from M014 and M015: different item (interest expense, for both IRES and IRAP), legal basis (Article 105(16)(b)) and duration (one tax period). The Technical Report states that the reduction applies to the 2027 tax year and acts only on the balance payment, hence effects in 2028 only (AC 3174, Tomo I, p. 242); the dossier sets out the schedule of temporary limits in Article 105(16) and the advance rule in Article 105(19) (the dossier calls it comma 17) (vol. I, pp. 111 and 114-115)."
    },
-   "thematic": null,
-   "ministry": null,
+   "thematic": {
+    "value": "TA02",
+    "primary": "TA02",
+    "secondary": "TA12",
+    "rationale": "A19 reduces the deductibility of administrative expenses and interest from IRAP (90%→30%, with a EUR 90,000 deduction), spreads advertising expenses over three years (Art. 118(17-bis) TUIR) and changes Art. 105(16)(b) TUIR (97%→96%). Business taxation of the financial and energy sectors.",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 independent re-check (areas_verification.md), A9 arbitration; area from the subject of the article"
+    }
+   },
+   "ministry": {
+    "value": "MIN01",
+    "primary": "MIN01",
+    "secondary": [],
+    "basis": "competence_inferred",
+    "rationale": "Article 19 changes the IRAP base of banks and insurers (d.lgs. 446/1997, Articles 6 and 7; A19-p1, A19-p2), the deduction of advertising costs of financial intermediaries and energy companies (Article 118(17-bis) of the income tax code; A19-p3), the 2027 advance (A19-p4) and the deductible share of interest expense of financial intermediaries (Article 105(16)(b); A19-p5). All five paragraphs change parameters of State tax law and name no ministry or body, so one competence covers the article (rule 4). The rows are IRAP, IRES and surtax revenue; the spending-side rows F0116 and F0122 are the SNF counterparts of the IRAP effects (U001), not allocations. IRAP revenue accrues to the regions (AP0243 p. 21), but its base is set by State law. RT pp. 238-242; VQ I pp. 111-120. Competence: MEF (Tomo II, Tabella n. 2, pp. 27-28 and 52); rule 3 applied. Basis competence_inferred; confidence capped at medium.",
+    "confidence": "medium",
+    "review": {
+     "status": "reviewed",
+     "by": "A7",
+     "date": "28/11/2026",
+     "note": "Independent A7 classification identical on primary, basis and secondary."
+    }
+   },
    "relevance": null,
    "low_priority": null,
-   "csr": null,
+   "csr": {
+    "value": "weak_or_absent",
+    "primary": {
+     "csr": "CSR2026-1",
+     "sub": "CSR2026-1.5"
+    },
+    "secondary": [],
+    "rationale": "Sector-specific base change (1.5 boundary note), presented as broadening and stabilising the IRAP base of banks and insurers (ER p. 101), with no stated link with “more conducive to sustainable growth, while ensuring fairness” (rec. 1).",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 verification (classification_verification.md), A9 arbitration"
+    }
+   },
    "profile": null,
    "legal_history": {
     "status": "partial",
@@ -9593,6 +9907,18 @@
      }
     ],
     "note": "One item per amended provision (letters and numbers of Article 19(1) split). Article 19 amends two acts: d.lgs. 446/1997 (IRAP; paragraph 1) and the new testo unico of income taxes (paragraphs 3 and 5). Paragraphs 2 and 4 are autonomous rules."
+   },
+   "deferral": {
+    "value": "partial",
+    "rationale": "Lasting parts: the permanent IRAP base change (A19-p1, A19-p2) and the one-period interest limit (A19-p5), neither reversed. Timing part: A19-p3, as advertising expenses stay fully deductible but over three years, with an effect that fades to nil from 2030.",
+    "evidence": "ER p. 102: the spreading changes only the timing of the deduction, not total deductibility; RT pp. 241-242: 38.6 / 32.2 / 6.4, nil from 2030 (F0118-F0119); RT p. 241: IRAP 1,155.7 a year from 2030; RT p. 242: interest limit 0.0 / 254.8 / 0.0 (F0120-F0122).",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 verification, A9 arbitration"
+    }
    }
   },
   {
@@ -9614,11 +9940,51 @@
     "split_from": null,
     "note": "Seeded from F0123 (IRES), F0124 (IRAP) and F0125 (IRAP counterpart in the net balance to be financed, expenditure side), summary table p. 428, which cite Article 20(1). The rows cover both the deferral (letters a-c) and the lower cap (letter d) and match the Technical Report's table that includes the cap (AC 3174, Tomo I, p. 244); they cannot be split by component, and the cap applies only to the higher income created by the deferrals, so one measure. Quotas from the bill text, the Technical Report (pp. 242-244) and the dossier (vol. I, pp. 116-127); see also the explanatory report (pp. 102-103). See U018."
    },
-   "thematic": null,
-   "ministry": null,
+   "thematic": {
+    "value": "TA02",
+    "primary": "TA02",
+    "secondary": "TA12",
+    "rationale": "A20-p1 raises the 2027 quotas of negative components linked to deferred tax assets (loan write-downs, goodwill and intangibles, IFRS 9) that are deferred to 2028-2029, i.e. defers them in full (Art. 362(12)-(15) TUIR: 3.80%→6.32%, 12.36%→20.58%, 9.50%→15.83%; letter d on losses/ACE), i.e. defers 2027 deductions mainly of banks and insurers. Corporate taxation of the financial sector.",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 independent re-check (areas_verification.md), A9 arbitration; area from the subject of the article"
+    }
+   },
+   "ministry": {
+    "value": "MIN01",
+    "primary": "MIN01",
+    "secondary": [],
+    "basis": "competence_inferred",
+    "rationale": "A20-p1 amends Article 362(12)-(15) of the income tax code: the 2027 deduction quotas of loan losses, goodwill and IFRS 9 components are deferred to 2028-2029 and the cap on offsetting prior losses and ACE surplus is lowered from 42% to 25%. No ministry or body is named and no resources are allocated (F0123-F0124, IRES and IRAP revenue; F0125, SNF counterpart of IRAP). RT pp. 242-244 (IRES and IRAP microsimulation); VQ I pp. 120-127; AP0243 pp. 28-38. Competence: MEF, as for the other State tax measures (Tomo II, Tabella n. 2, pp. 27-28 and 52); rule 3 applied. Basis competence_inferred; confidence capped at medium.",
+    "confidence": "medium",
+    "review": {
+     "status": "reviewed",
+     "by": "A7",
+     "date": "28/11/2026",
+     "note": "Independent A7 classification identical on primary, basis and secondary."
+    }
+   },
    "relevance": null,
    "low_priority": null,
-   "csr": null,
+   "csr": {
+    "value": "indirect",
+    "primary": {
+     "csr": "CSR2026-1",
+     "sub": "CSR2026-1.1"
+    },
+    "secondary": [],
+    "rationale": "Main content is the timing of tax payments, not tax design (RT p. 244: 2,073.8 in 2027, −434.0 in each of 2029 and 2030); as financing (Allegato pp. 30-31), plausible but unstated link with “Ensure that net expenditure respects the corrective path recommended by the Council” (rec. 1).",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 verification (classification_verification.md), A9 arbitration"
+    }
+   },
    "profile": null,
    "legal_history": {
     "status": "complete",
@@ -9930,6 +10296,18 @@
      }
     ],
     "note": "One item per letter of Article 20(1). Texts before the bill from Normattiva (consolidated text, (( )) markers of amended passages removed); texts after the bill derived by applying the bill. Chains are built from the dossier (which states the source of each comma of art. 362) and from Normattiva's source note; the source laws themselves were not retrieved."
+   },
+   "deferral": {
+    "value": "yes",
+    "rationale": "Both components move tax between years: letters (a)-(c) shift 2027 deductions to 2028-2029 in equal instalments, and letter (d) postpones the use of losses and ACE surplus, which remain carried forward. The whole metric (2,073.8, large) is a timing effect.",
+    "evidence": "A20-p1(a)-(d); ER pp. 102-103; RT p. 244: deferral alone 868.0 in 2027 and −434.05 in each of 2029 and 2030; with the cap 2,073.8, then −434.0 in 2029 and 2030, with no reversal of the cap's 1,205.8 shown up to 2031; VQ p. 126: losses and ACE surplus not used in 2027 remain, in general, carried forward.",
+    "confidence": "medium",
+    "review": {
+     "status": "confirmed",
+     "by": "A7/A9",
+     "date": "29/11/2026",
+     "note": "A5 analyst, A7 verification, A9 arbitration"
+    }
    }
   },
   {
@@ -9959,7 +10337,20 @@
     "note": "Article-level rule (24/11/2026): one article, one measure. Combines M018, M019 (earlier seeded separately; evidence per component follows). [M018] Seeded from F0090-F0095 (summary table, p. 424), which cite paragraphs 1-7 of new Article 364-bis, inserted by the single paragraph of Article 13 (A13-p1): substitute tax, registration tax and the induced IRES, IRPEF and IRAP effects, the IRAP effect with its counterpart in the net balance to be financed recorded on the expenditure side (F0095; see U001). The values match the Technical Report table for paragraphs 1-7 (AC 3174, Tomo I, p. 232), estimated from 2025 F24 payments under tax codes 1836 and 1837 (pp. 231-232). Kept separate from M019 (Article 364-bis(8)): different regime and legal basis (Article 29 of Law 449/1997 and its reopenings, as against Article 1(121) of Law 208/2015), beneficiaries (companies and their shareholders, as against sole proprietors), rates, deadlines and payment terms; separate rows and Technical Report tables (pp. 232-233); earlier budget laws reopened the two regimes in separate paragraphs (dossier, vol. I, pp. 66 and 70-71). Content from the bill text, the explanatory report (pp. 94-95), the Technical Report (p. 231) and the dossier (vol. I, pp. 65-71). See U025. [M019] Seeded from F0096 (substitute tax; summary table, p. 424) and F0097 (induced IRPEF; p. 425), which cite paragraph 8 of new Article 364-bis, inserted by Article 13 (A13-p1); the two rows have no paragraph refs in lb-2027.json (U004, U025). The values match the Technical Report table for paragraph 8 (AC 3174, Tomo I, p. 233), estimated from F24 payments under the analogous measure of Law 207/2024; no IRAP effect is estimated, as sole proprietors have been excluded from IRAP since the 2022 Budget Law (p. 232). Kept separate from M018: see M018. The Technical Report also gives a table of the overall effects of the article, adding the two tables (p. 233). Content from the bill text, the explanatory report (p. 95), the Technical Report (p. 232) and the dossier (vol. I, pp. 70-71). See U025."
    },
    "thematic": null,
-   "ministry": null,
+   "ministry": {
+    "value": "MIN01",
+    "primary": "MIN01",
+    "secondary": [],
+    "basis": "competence_inferred",
+    "rationale": "A13-p1 inserts Article 364-bis in the income tax code: it reopens for 2027 the preferential assignment of assets to shareholders and transformation into simple partnerships, against substitute taxes with halved registration tax and fixed mortgage and cadastral taxes (paragraphs 1-7), and the preferential removal of business property by sole proprietors (paragraph 8). No ministry or body is named. The rules refer to State tax procedure: normal value may be set with the cadastral multipliers of Article 299(5) of the consolidated act on obligations and assessment (d.lgs. 141/2026), payment follows the consolidated act on payments and collection (d.lgs. 33/2025), and collection, refunds and litigation follow the income tax rules (Article 364-bis(4) and (7)). Rows F0090-F0097 are revenue (F0095 is the SNF counterpart of IRAP); the RT estimates them from F24 payments (pp. 231-233; VQ I pp. 80-88). Competence: MEF (Tomo II, Tabella n. 2, pp. 27-28 and 52); rule 3 applied. Basis competence_inferred; confidence capped at medium.",
+    "confidence": "medium",
+    "review": {
+     "status": "reviewed",
+     "by": "A7",
+     "date": "28/11/2026",
+     "note": "Independent A7 classification identical on primary, basis and secondary."
+    }
+   },
    "relevance": null,
    "low_priority": null,
    "csr": null,
@@ -9992,7 +10383,20 @@
     "note": "Seeded from F0098 ('sostitutiva immobili', substitute tax on the higher values), F0099 ('sostitutiva saldo', substitute tax freeing the surplus) and F0100-F0107 (IRES, IRPEF, regional and municipal surcharges and IRAP, the last three with their counterparts in the net balance to be financed recorded on the expenditure side; see U001), summary table pp. 425-426, all citing Article 14(1) (A14-p1). F0100-F0107 are blank in all years (U002): the Technical Report places the income tax, surcharge and IRAP effects from 2030 (AC 3174, Tomo I, p. 234). The Technical Report treats the article as one provision, estimated from the F24 payments (tax codes 1824 and 1825) under the revaluation of Decree-Law 185/2008, with the same 2.5% take-up (p. 234); its table is printed as an image (U033). Paragraph 9 of Article 364-ter (realignment by IAS/IFRS adopters) has no row of its own and was kept in the measure. Content from the bill text, the explanatory report (pp. 95-96), the Technical Report (pp. 233-234) and the dossier (vol. I, pp. 72-81), which compares the regime with the general revaluation under Article 110 of Decree-Law 104/2020 (p. 73). See U026."
    },
    "thematic": null,
-   "ministry": null,
+   "ministry": {
+    "value": "MIN01",
+    "primary": "MIN01",
+    "secondary": [],
+    "basis": "competence_inferred",
+    "rationale": "A14-p1 inserts Article 364-ter in the income tax code (revaluation of business real estate against substitute taxes, and realignment for IAS/IFRS adopters). No ministry is given a task: paragraph 8 applies, as compatible, Articles 11 and 13-15 of Law 342/2000 and the implementing regulations adopted by decree of the Minister of Finance 162/2001 and of the Minister of Economy and Finance 86/2002, which shows that the regime is implemented through MEF regulations, and paragraph 7 refers payment and offsetting to d.lgs. 33/2025. The reference to existing regulations was not treated as naming the ministry, as it assigns no new task. Rows F0098-F0107 are tax revenue and SNF counterparts (RT pp. 233-234, F24 tax codes 1824-1825; VQ I pp. 88-96). Competence: MEF (Tomo II, Tabella n. 2, pp. 27-28 and 52); rule 3 applied. Basis competence_inferred; confidence capped at medium.",
+    "confidence": "medium",
+    "review": {
+     "status": "reviewed",
+     "by": "A7",
+     "date": "28/11/2026",
+     "note": "Independent A7 classification identical on primary, basis and secondary."
+    }
+   },
    "relevance": null,
    "low_priority": null,
    "csr": null,
@@ -10021,7 +10425,20 @@
     "note": "Seeded from F0126 (IRAP effect on the borrowing requirement and net borrowing), F0127 (its counterpart in the net balance to be financed, recorded on the expenditure side; see U001) and F0128 (induced IRES effect), summary table p. 428, which cite Article 21(1). The Technical Report quantifies a 3-point increase for 2027, from paragraphs 1(a) and 2 together, and for 2028-2029, with the advance payments under paragraph 3 (AC 3174, Tomo I, pp. 244-245); its table matches the rows. Refs extended to paragraphs 2 and 3, whose effects are included, and to paragraph 4 (ban on passing on the higher tax), which is not quantified (U030). ATECO codes from the explanatory report (p. 103), the Technical Report (pp. 244-245) and the dossier (vol. I, p. 129), which agree; the bill text refers only to the table in Annex 2, which is outside the extracted text (meta.out_of_scope). Rates and the position of refining (ATECO 19.2) from the dossier (vol. I, pp. 128-131); see also M015. See U027."
    },
    "thematic": null,
-   "ministry": null,
+   "ministry": {
+    "value": "MIN01",
+    "primary": "MIN01",
+    "secondary": [],
+    "basis": "competence_inferred",
+    "rationale": "A21-p1 to A21-p3 raise the IRAP rates of Article 16(1) and (1-bis) of d.lgs. 446/1997 for the energy-sector companies listed in Annex 2 (5 points in 2027, 3 points in 2028-2029) and set the advances; A21-p4 forbids passing the higher tax on to prices and tariffs. No ministry, authority or body is named, including for enforcing A21-p4. The rows are IRAP and IRES revenue and the SNF counterpart of IRAP (F0126-F0128; RT pp. 244-245; VQ I pp. 127-131; AP0243 pp. 39-45). IRAP revenue accrues to the regions (AP0243 p. 43), but the rates are set by State law. Competence: MEF (Tomo II, Tabella n. 2, pp. 27-28 and 52); rule 3 applied. Basis competence_inferred; confidence capped at medium.",
+    "confidence": "medium",
+    "review": {
+     "status": "reviewed",
+     "by": "A7",
+     "date": "28/11/2026",
+     "note": "Independent A7 classification identical on primary, basis and secondary."
+    }
+   },
    "relevance": null,
    "low_priority": null,
    "csr": null,
@@ -10053,7 +10470,20 @@
     "note": "Seeded from F0129-F0137 (IRES, IRPEF, regional and municipal surcharges, IRAP and VAT; the surcharge and IRAP rows with their counterparts in the net balance to be financed recorded on the expenditure side, see U001), summary table pp. 429-430, which cite Article 22(1). The Technical Report quantifies the article as one measure, with the MOVE model and a four-year vehicle replacement cycle; its table matches the rows, with no effect in 2027 and nil VAT (AC 3174, Tomo I, pp. 245-246). Unchanged parameters for other vehicles from the explanatory report (pp. 103-104); see also the dossier (vol. I, p. 135). See U028."
    },
    "thematic": null,
-   "ministry": null,
+   "ministry": {
+    "value": "MIN01",
+    "primary": "MIN01",
+    "secondary": [],
+    "basis": "competence_inferred",
+    "rationale": "A22-p1 amends Article 168(1)(b) of the income tax code: for commercial agents, the deductible share of costs of battery-electric and hybrid vehicles rises to 90% and the relevant purchase-cost ceiling to EUR 35,000. No ministry or body is named and no resources are allocated (F0129-F0137: income tax, surcharge and IRAP effects with SNF counterparts). The RT estimates the effects with the MOVE model on fleet and tax return data (pp. 245-246; VQ I pp. 131-137; AP0243 p. 46). Competence: MEF (Tomo II, Tabella n. 2, pp. 27-28 and 52); rule 3 applied. Basis competence_inferred; confidence capped at medium.",
+    "confidence": "medium",
+    "review": {
+     "status": "reviewed",
+     "by": "A7",
+     "date": "28/11/2026",
+     "note": "Independent A7 classification identical on primary, basis and secondary."
+    }
+   },
    "relevance": null,
    "low_priority": null,
    "csr": null,
@@ -10083,7 +10513,20 @@
     "note": "Seeded from F0178-F0183 (IRES, IRPEF, regional and municipal surcharges, the latter with their counterparts in the net balance to be financed recorded on the expenditure side; see U001), summary table p. 435, which cite Article 43(1). Refs extended to paragraph 2 (advance payment), which has no row: the Technical Report assumes that the 2027 advance disregards the new coefficients, so that the benefit arises only at the balance payment in 2028 (AC 3174, Tomo I, p. 280). Current 20% coefficient from the Technical Report (p. 279) and the dossier (vol. I, p. 226); origin and extension of the relief from the dossier (vol. I, p. 227) and the Technical Report (p. 279), and its application to professionals from the dossier (vol. I, p. 227); non-cumulation with the Annex G coefficients from the explanatory report (p. 133) and the Technical Report (p. 279). See U029 and U030."
    },
    "thematic": null,
-   "ministry": null,
+   "ministry": {
+    "value": "MIN01",
+    "primary": "MIN01",
+    "secondary": [],
+    "basis": "competence_inferred",
+    "rationale": "A43-p1 inserts paragraph 14-bis in Article 104 of the income tax code: for 2027, the coefficient increasing the deductible cost of new permanent hires is 80% for working mothers and 40% for people under 36; A43-p2 excludes the change from the 2027 advance. Although its aim is employment, the measure operates only as a higher deduction from business and professional income; it names no ministry or body and authorises no spending (F0178-F0183: IRES, IRPEF and surcharges, with SNF counterparts). The RT estimates it from Certificazioni Uniche and tax returns (pp. 279-280; VQ I pp. 229-236). Competence: MEF (Tomo II, Tabella n. 2, pp. 27-28 and 52); rule 3 applied. Basis competence_inferred; confidence capped at medium.",
+    "confidence": "medium",
+    "review": {
+     "status": "reviewed",
+     "by": "A7",
+     "date": "28/11/2026",
+     "note": "Independent A7 classification identical on primary, basis and secondary."
+    }
+   },
    "relevance": null,
    "low_priority": null,
    "csr": null,
@@ -10108,7 +10551,20 @@
     "note": "Seeded from F0299 (summary table, p. 450), which cites Article 85(1); the dossier describes the charge as higher capital expenditure (vol. II, p. 67). Refs extended to paragraph 2 (evaluation in the spending analysis and evaluation plans), which has no row and, according to the Technical Report, entails no new or higher charges (AC 3174, Tomo I, p. 326). Amounts from the bill text, the explanatory report (p. 164), the Technical Report (p. 326) and the dossier (vol. II, p. 67); areas and beneficiaries from the dossier (vol. II, pp. 68-70), cited by printed page (U033). See U030."
    },
    "thematic": null,
-   "ministry": null,
+   "ministry": {
+    "value": "MIN01",
+    "primary": "MIN01",
+    "secondary": [],
+    "basis": "funded_in_state_budget",
+    "rationale": "A85-p1 raises the spending limits of the ZES unica investment tax credit (DL 124/2023, Article 16(6)) by EUR 1,400 million for 2027 and EUR 500 million for 2028; A85-p2 subjects the measure to the spending analysis and evaluation plans. Neither paragraph names a ministry. The additional resources are entered in the MEF stato di previsione: chapter 7800 (tax credits for new capital goods in assisted areas of the South) rises by EUR 1,400 million in 2027 and EUR 500 million in 2028 (AP0243 p. 147), within programme 'Interventi di sostegno tramite il sistema della fiscalita'' (11.9), azione 'Agevolazioni fiscali a favore di particolari aree territoriali' (Tomo II, Tabella n. 2, p. 93). Basis funded_in_state_budget. Confidence medium: the access and control rules of the credit were set by decree of the Minister for European Affairs, the South, Cohesion Policy and the PNRR of 17 May 2024 (VQ II p. 32), a minister without a stato di previsione among the 15, while the usable share is published by the Director of the Agenzia delle entrate (VQ II p. 32), whose assessment activity is financed in the MEF table (Tomo II p. 52). Among the 15, only MEF has a role; no secondary.",
+    "confidence": "medium",
+    "review": {
+     "status": "reviewed",
+     "by": "A7",
+     "date": "28/11/2026",
+     "note": "Independent A7 classification identical on primary, basis and secondary."
+    }
+   },
    "relevance": null,
    "low_priority": null,
    "csr": null,
@@ -25217,7 +25673,2258 @@
    "note": "E/S=S; Natura=C"
   }
  ],
- "source_totals": [],
+ "source_totals": [
+  {
+   "law_id": "lb-2027",
+   "label_it": "Interventi",
+   "label_en": "Interventions",
+   "balance": "IN",
+   "year": 2027,
+   "value": 29411.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "INTERVENTI",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Interventi",
+   "label_en": "Interventions",
+   "balance": "IN",
+   "year": 2028,
+   "value": 30544.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "INTERVENTI",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Interventi",
+   "label_en": "Interventions",
+   "balance": "IN",
+   "year": 2029,
+   "value": 22219.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "INTERVENTI",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori entrate",
+   "label_en": "Lower revenue",
+   "balance": "IN",
+   "year": 2027,
+   "value": 8359.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "MINORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori entrate",
+   "label_en": "Lower revenue",
+   "balance": "IN",
+   "year": 2028,
+   "value": 7656.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "MINORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori entrate",
+   "label_en": "Lower revenue",
+   "balance": "IN",
+   "year": 2029,
+   "value": 6054.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "MINORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese",
+   "label_en": "Higher expenditure",
+   "balance": "IN",
+   "year": 2027,
+   "value": 21052.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "MAGGIORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese",
+   "label_en": "Higher expenditure",
+   "balance": "IN",
+   "year": 2028,
+   "value": 22888.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "MAGGIORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese",
+   "label_en": "Higher expenditure",
+   "balance": "IN",
+   "year": 2029,
+   "value": 16165.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "MAGGIORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese correnti",
+   "label_en": "Higher current expenditure",
+   "balance": "IN",
+   "year": 2027,
+   "value": 12737.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- correnti (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese correnti",
+   "label_en": "Higher current expenditure",
+   "balance": "IN",
+   "year": 2028,
+   "value": 11289.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- correnti (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese correnti",
+   "label_en": "Higher current expenditure",
+   "balance": "IN",
+   "year": 2029,
+   "value": 10471.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- correnti (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese in conto capitale",
+   "label_en": "Higher capital expenditure",
+   "balance": "IN",
+   "year": 2027,
+   "value": 8315.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- capitali (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese in conto capitale",
+   "label_en": "Higher capital expenditure",
+   "balance": "IN",
+   "year": 2028,
+   "value": 11600.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- capitali (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese in conto capitale",
+   "label_en": "Higher capital expenditure",
+   "balance": "IN",
+   "year": 2029,
+   "value": 5695.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- capitali (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Coperture",
+   "label_en": "Offsets",
+   "balance": "IN",
+   "year": 2027,
+   "value": 15270.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "COPERTURE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Coperture",
+   "label_en": "Offsets",
+   "balance": "IN",
+   "year": 2028,
+   "value": 12857.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "COPERTURE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Coperture",
+   "label_en": "Offsets",
+   "balance": "IN",
+   "year": 2029,
+   "value": 13778.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "COPERTURE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori entrate",
+   "label_en": "Higher revenue",
+   "balance": "IN",
+   "year": 2027,
+   "value": 12437.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "MAGGIORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori entrate",
+   "label_en": "Higher revenue",
+   "balance": "IN",
+   "year": 2028,
+   "value": 9171.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "MAGGIORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori entrate",
+   "label_en": "Higher revenue",
+   "balance": "IN",
+   "year": 2029,
+   "value": 9999.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "MAGGIORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese",
+   "label_en": "Lower expenditure",
+   "balance": "IN",
+   "year": 2027,
+   "value": 2833.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "MINORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese",
+   "label_en": "Lower expenditure",
+   "balance": "IN",
+   "year": 2028,
+   "value": 3686.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "MINORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese",
+   "label_en": "Lower expenditure",
+   "balance": "IN",
+   "year": 2029,
+   "value": 3778.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "MINORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese correnti",
+   "label_en": "Lower current expenditure",
+   "balance": "IN",
+   "year": 2027,
+   "value": 2314.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- correnti (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese correnti",
+   "label_en": "Lower current expenditure",
+   "balance": "IN",
+   "year": 2028,
+   "value": 2563.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- correnti (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese correnti",
+   "label_en": "Lower current expenditure",
+   "balance": "IN",
+   "year": 2029,
+   "value": 2371.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- correnti (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese in conto capitale",
+   "label_en": "Lower capital expenditure",
+   "balance": "IN",
+   "year": 2027,
+   "value": 519.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- capitali (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese in conto capitale",
+   "label_en": "Lower capital expenditure",
+   "balance": "IN",
+   "year": 2028,
+   "value": 1123.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- capitali (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese in conto capitale",
+   "label_en": "Lower capital expenditure",
+   "balance": "IN",
+   "year": 2029,
+   "value": 1408.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- capitali (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Effetti di retroazione",
+   "label_en": "Feedback effects",
+   "balance": "IN",
+   "year": 2027,
+   "value": 1535.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "EFFETTI DI RETROAZIONE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Effetti di retroazione",
+   "label_en": "Feedback effects",
+   "balance": "IN",
+   "year": 2028,
+   "value": 4026.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "EFFETTI DI RETROAZIONE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Effetti di retroazione",
+   "label_en": "Feedback effects",
+   "balance": "IN",
+   "year": 2029,
+   "value": 4713.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "EFFETTI DI RETROAZIONE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta entrate",
+   "label_en": "Net change in revenue",
+   "balance": "IN",
+   "year": 2027,
+   "value": 5613.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "VARIAZIONE NETTA ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta entrate",
+   "label_en": "Net change in revenue",
+   "balance": "IN",
+   "year": 2028,
+   "value": 5541.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "VARIAZIONE NETTA ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta entrate",
+   "label_en": "Net change in revenue",
+   "balance": "IN",
+   "year": 2029,
+   "value": 8659.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "VARIAZIONE NETTA ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spese",
+   "label_en": "Net change in expenditure",
+   "balance": "IN",
+   "year": 2027,
+   "value": 18219.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "VARIAZIONE NETTA SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spese",
+   "label_en": "Net change in expenditure",
+   "balance": "IN",
+   "year": 2028,
+   "value": 19203.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "VARIAZIONE NETTA SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spese",
+   "label_en": "Net change in expenditure",
+   "balance": "IN",
+   "year": 2029,
+   "value": 12387.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "VARIAZIONE NETTA SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa corrente",
+   "label_en": "Net change in current expenditure",
+   "balance": "IN",
+   "year": 2027,
+   "value": 10423.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- variazione netta spesa corrente",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa corrente",
+   "label_en": "Net change in current expenditure",
+   "balance": "IN",
+   "year": 2028,
+   "value": 8726.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- variazione netta spesa corrente",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa corrente",
+   "label_en": "Net change in current expenditure",
+   "balance": "IN",
+   "year": 2029,
+   "value": 8100.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- variazione netta spesa corrente",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa capitale",
+   "label_en": "Net change in capital expenditure",
+   "balance": "IN",
+   "year": 2027,
+   "value": 7796.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- variazione netta spesa capitale",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa capitale",
+   "label_en": "Net change in capital expenditure",
+   "balance": "IN",
+   "year": 2028,
+   "value": 10476.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- variazione netta spesa capitale",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa capitale",
+   "label_en": "Net change in capital expenditure",
+   "balance": "IN",
+   "year": 2029,
+   "value": 4287.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "- variazione netta spesa capitale",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Totale manovra",
+   "label_en": "Total package",
+   "balance": "IN",
+   "year": 2027,
+   "value": -12606.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "TOTALE MANOVRA",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Totale manovra",
+   "label_en": "Total package",
+   "balance": "IN",
+   "year": 2028,
+   "value": -13661.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "TOTALE MANOVRA",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Totale manovra",
+   "label_en": "Total package",
+   "balance": "IN",
+   "year": 2029,
+   "value": -3728.0,
+   "src": "S5",
+   "table": "Tabella 2.1-1",
+   "page": 24,
+   "line_key": "TOTALE MANOVRA",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Interventi",
+   "label_en": "Interventions",
+   "balance": "FAB",
+   "year": 2027,
+   "value": 29653.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "INTERVENTI",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Interventi",
+   "label_en": "Interventions",
+   "balance": "FAB",
+   "year": 2028,
+   "value": 32562.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "INTERVENTI",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Interventi",
+   "label_en": "Interventions",
+   "balance": "FAB",
+   "year": 2029,
+   "value": 23884.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "INTERVENTI",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori entrate",
+   "label_en": "Lower revenue",
+   "balance": "FAB",
+   "year": 2027,
+   "value": 8576.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "MINORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori entrate",
+   "label_en": "Lower revenue",
+   "balance": "FAB",
+   "year": 2028,
+   "value": 8083.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "MINORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori entrate",
+   "label_en": "Lower revenue",
+   "balance": "FAB",
+   "year": 2029,
+   "value": 6280.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "MINORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese",
+   "label_en": "Higher expenditure",
+   "balance": "FAB",
+   "year": 2027,
+   "value": 21077.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "MAGGIORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese",
+   "label_en": "Higher expenditure",
+   "balance": "FAB",
+   "year": 2028,
+   "value": 24479.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "MAGGIORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese",
+   "label_en": "Higher expenditure",
+   "balance": "FAB",
+   "year": 2029,
+   "value": 17603.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "MAGGIORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese correnti",
+   "label_en": "Higher current expenditure",
+   "balance": "FAB",
+   "year": 2027,
+   "value": 12463.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- correnti (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese correnti",
+   "label_en": "Higher current expenditure",
+   "balance": "FAB",
+   "year": 2028,
+   "value": 10730.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- correnti (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese correnti",
+   "label_en": "Higher current expenditure",
+   "balance": "FAB",
+   "year": 2029,
+   "value": 10067.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- correnti (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese in conto capitale",
+   "label_en": "Higher capital expenditure",
+   "balance": "FAB",
+   "year": 2027,
+   "value": 8614.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- capitali (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese in conto capitale",
+   "label_en": "Higher capital expenditure",
+   "balance": "FAB",
+   "year": 2028,
+   "value": 13749.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- capitali (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese in conto capitale",
+   "label_en": "Higher capital expenditure",
+   "balance": "FAB",
+   "year": 2029,
+   "value": 7536.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- capitali (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Coperture",
+   "label_en": "Offsets",
+   "balance": "FAB",
+   "year": 2027,
+   "value": 33972.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "COPERTURE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Coperture",
+   "label_en": "Offsets",
+   "balance": "FAB",
+   "year": 2028,
+   "value": 12886.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "COPERTURE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Coperture",
+   "label_en": "Offsets",
+   "balance": "FAB",
+   "year": 2029,
+   "value": 13750.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "COPERTURE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori entrate",
+   "label_en": "Higher revenue",
+   "balance": "FAB",
+   "year": 2027,
+   "value": 12625.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "MAGGIORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori entrate",
+   "label_en": "Higher revenue",
+   "balance": "FAB",
+   "year": 2028,
+   "value": 9133.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "MAGGIORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori entrate",
+   "label_en": "Higher revenue",
+   "balance": "FAB",
+   "year": 2029,
+   "value": 9849.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "MAGGIORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese",
+   "label_en": "Lower expenditure",
+   "balance": "FAB",
+   "year": 2027,
+   "value": 21347.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "MINORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese",
+   "label_en": "Lower expenditure",
+   "balance": "FAB",
+   "year": 2028,
+   "value": 3753.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "MINORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese",
+   "label_en": "Lower expenditure",
+   "balance": "FAB",
+   "year": 2029,
+   "value": 3901.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "MINORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese correnti",
+   "label_en": "Lower current expenditure",
+   "balance": "FAB",
+   "year": 2027,
+   "value": 2314.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- correnti (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese correnti",
+   "label_en": "Lower current expenditure",
+   "balance": "FAB",
+   "year": 2028,
+   "value": 2563.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- correnti (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese correnti",
+   "label_en": "Lower current expenditure",
+   "balance": "FAB",
+   "year": 2029,
+   "value": 2371.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- correnti (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese in conto capitale",
+   "label_en": "Lower capital expenditure",
+   "balance": "FAB",
+   "year": 2027,
+   "value": 19034.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- capitali (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese in conto capitale",
+   "label_en": "Lower capital expenditure",
+   "balance": "FAB",
+   "year": 2028,
+   "value": 1190.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- capitali (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese in conto capitale",
+   "label_en": "Lower capital expenditure",
+   "balance": "FAB",
+   "year": 2029,
+   "value": 1531.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- capitali (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Effetti di retroazione",
+   "label_en": "Feedback effects",
+   "balance": "FAB",
+   "year": 2027,
+   "value": 1535.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "EFFETTI DI RETROAZIONE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Effetti di retroazione",
+   "label_en": "Feedback effects",
+   "balance": "FAB",
+   "year": 2028,
+   "value": 4026.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "EFFETTI DI RETROAZIONE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Effetti di retroazione",
+   "label_en": "Feedback effects",
+   "balance": "FAB",
+   "year": 2029,
+   "value": 4713.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "EFFETTI DI RETROAZIONE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta entrate",
+   "label_en": "Net change in revenue",
+   "balance": "FAB",
+   "year": 2027,
+   "value": 5585.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "VARIAZIONE NETTA ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta entrate",
+   "label_en": "Net change in revenue",
+   "balance": "FAB",
+   "year": 2028,
+   "value": 5076.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "VARIAZIONE NETTA ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta entrate",
+   "label_en": "Net change in revenue",
+   "balance": "FAB",
+   "year": 2029,
+   "value": 8281.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "VARIAZIONE NETTA ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spese",
+   "label_en": "Net change in expenditure",
+   "balance": "FAB",
+   "year": 2027,
+   "value": -270.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "VARIAZIONE NETTA SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spese",
+   "label_en": "Net change in expenditure",
+   "balance": "FAB",
+   "year": 2028,
+   "value": 20726.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "VARIAZIONE NETTA SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spese",
+   "label_en": "Net change in expenditure",
+   "balance": "FAB",
+   "year": 2029,
+   "value": 13702.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "VARIAZIONE NETTA SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa corrente",
+   "label_en": "Net change in current expenditure",
+   "balance": "FAB",
+   "year": 2027,
+   "value": 10150.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- variazione netta spesa corrente",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa corrente",
+   "label_en": "Net change in current expenditure",
+   "balance": "FAB",
+   "year": 2028,
+   "value": 8168.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- variazione netta spesa corrente",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa corrente",
+   "label_en": "Net change in current expenditure",
+   "balance": "FAB",
+   "year": 2029,
+   "value": 7697.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- variazione netta spesa corrente",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa capitale",
+   "label_en": "Net change in capital expenditure",
+   "balance": "FAB",
+   "year": 2027,
+   "value": -10420.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- variazione netta spesa capitale",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa capitale",
+   "label_en": "Net change in capital expenditure",
+   "balance": "FAB",
+   "year": 2028,
+   "value": 12559.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- variazione netta spesa capitale",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa capitale",
+   "label_en": "Net change in capital expenditure",
+   "balance": "FAB",
+   "year": 2029,
+   "value": 6005.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "- variazione netta spesa capitale",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Totale manovra",
+   "label_en": "Total package",
+   "balance": "FAB",
+   "year": 2027,
+   "value": 5855.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "TOTALE MANOVRA",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Totale manovra",
+   "label_en": "Total package",
+   "balance": "FAB",
+   "year": 2028,
+   "value": -15650.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "TOTALE MANOVRA",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Totale manovra",
+   "label_en": "Total package",
+   "balance": "FAB",
+   "year": 2029,
+   "value": -5421.0,
+   "src": "S5",
+   "table": "Tabella 2.1-2",
+   "page": 24,
+   "line_key": "TOTALE MANOVRA",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Interventi",
+   "label_en": "Interventions",
+   "balance": "SNF",
+   "year": 2027,
+   "value": 31593.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "INTERVENTI",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Interventi",
+   "label_en": "Interventions",
+   "balance": "SNF",
+   "year": 2028,
+   "value": 33821.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "INTERVENTI",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Interventi",
+   "label_en": "Interventions",
+   "balance": "SNF",
+   "year": 2029,
+   "value": 21591.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "INTERVENTI",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori entrate",
+   "label_en": "Lower revenue",
+   "balance": "SNF",
+   "year": 2027,
+   "value": 6640.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "MINORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori entrate",
+   "label_en": "Lower revenue",
+   "balance": "SNF",
+   "year": 2028,
+   "value": 5399.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "MINORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori entrate",
+   "label_en": "Lower revenue",
+   "balance": "SNF",
+   "year": 2029,
+   "value": 3430.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "MINORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese",
+   "label_en": "Higher expenditure",
+   "balance": "SNF",
+   "year": 2027,
+   "value": 24953.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "MAGGIORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese",
+   "label_en": "Higher expenditure",
+   "balance": "SNF",
+   "year": 2028,
+   "value": 28422.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "MAGGIORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese",
+   "label_en": "Higher expenditure",
+   "balance": "SNF",
+   "year": 2029,
+   "value": 18162.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "MAGGIORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese correnti",
+   "label_en": "Higher current expenditure",
+   "balance": "SNF",
+   "year": 2027,
+   "value": 15977.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- correnti (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese correnti",
+   "label_en": "Higher current expenditure",
+   "balance": "SNF",
+   "year": 2028,
+   "value": 13973.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- correnti (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese correnti",
+   "label_en": "Higher current expenditure",
+   "balance": "SNF",
+   "year": 2029,
+   "value": 12834.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- correnti (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese in conto capitale",
+   "label_en": "Higher capital expenditure",
+   "balance": "SNF",
+   "year": 2027,
+   "value": 8976.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- capitali (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese in conto capitale",
+   "label_en": "Higher capital expenditure",
+   "balance": "SNF",
+   "year": 2028,
+   "value": 14449.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- capitali (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori spese in conto capitale",
+   "label_en": "Higher capital expenditure",
+   "balance": "SNF",
+   "year": 2029,
+   "value": 5328.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- capitali (maggiori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Coperture",
+   "label_en": "Offsets",
+   "balance": "SNF",
+   "year": 2027,
+   "value": 33793.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "COPERTURE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Coperture",
+   "label_en": "Offsets",
+   "balance": "SNF",
+   "year": 2028,
+   "value": 11611.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "COPERTURE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Coperture",
+   "label_en": "Offsets",
+   "balance": "SNF",
+   "year": 2029,
+   "value": 10965.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "COPERTURE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori entrate",
+   "label_en": "Higher revenue",
+   "balance": "SNF",
+   "year": 2027,
+   "value": 7348.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "MAGGIORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori entrate",
+   "label_en": "Higher revenue",
+   "balance": "SNF",
+   "year": 2028,
+   "value": 5975.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "MAGGIORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Maggiori entrate",
+   "label_en": "Higher revenue",
+   "balance": "SNF",
+   "year": 2029,
+   "value": 5370.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "MAGGIORI ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese",
+   "label_en": "Lower expenditure",
+   "balance": "SNF",
+   "year": 2027,
+   "value": 26445.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "MINORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese",
+   "label_en": "Lower expenditure",
+   "balance": "SNF",
+   "year": 2028,
+   "value": 5636.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "MINORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese",
+   "label_en": "Lower expenditure",
+   "balance": "SNF",
+   "year": 2029,
+   "value": 5595.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "MINORI SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese correnti",
+   "label_en": "Lower current expenditure",
+   "balance": "SNF",
+   "year": 2027,
+   "value": 5377.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- correnti (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese correnti",
+   "label_en": "Lower current expenditure",
+   "balance": "SNF",
+   "year": 2028,
+   "value": 3582.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- correnti (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese correnti",
+   "label_en": "Lower current expenditure",
+   "balance": "SNF",
+   "year": 2029,
+   "value": 2946.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- correnti (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese in conto capitale",
+   "label_en": "Lower capital expenditure",
+   "balance": "SNF",
+   "year": 2027,
+   "value": 21068.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- capitali (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese in conto capitale",
+   "label_en": "Lower capital expenditure",
+   "balance": "SNF",
+   "year": 2028,
+   "value": 2054.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- capitali (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Minori spese in conto capitale",
+   "label_en": "Lower capital expenditure",
+   "balance": "SNF",
+   "year": 2029,
+   "value": 2649.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- capitali (minori spese)",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Effetti di retroazione",
+   "label_en": "Feedback effects",
+   "balance": "SNF",
+   "year": 2027,
+   "value": 964.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "EFFETTI DI RETROAZIONE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Effetti di retroazione",
+   "label_en": "Feedback effects",
+   "balance": "SNF",
+   "year": 2028,
+   "value": 2390.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "EFFETTI DI RETROAZIONE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Effetti di retroazione",
+   "label_en": "Feedback effects",
+   "balance": "SNF",
+   "year": 2029,
+   "value": 2879.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "EFFETTI DI RETROAZIONE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta entrate",
+   "label_en": "Net change in revenue",
+   "balance": "SNF",
+   "year": 2027,
+   "value": 1672.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "VARIAZIONE NETTA ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta entrate",
+   "label_en": "Net change in revenue",
+   "balance": "SNF",
+   "year": 2028,
+   "value": 2966.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "VARIAZIONE NETTA ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta entrate",
+   "label_en": "Net change in revenue",
+   "balance": "SNF",
+   "year": 2029,
+   "value": 4819.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "VARIAZIONE NETTA ENTRATE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spese",
+   "label_en": "Net change in expenditure",
+   "balance": "SNF",
+   "year": 2027,
+   "value": -1491.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "VARIAZIONE NETTA SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spese",
+   "label_en": "Net change in expenditure",
+   "balance": "SNF",
+   "year": 2028,
+   "value": 22786.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "VARIAZIONE NETTA SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spese",
+   "label_en": "Net change in expenditure",
+   "balance": "SNF",
+   "year": 2029,
+   "value": 12566.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "VARIAZIONE NETTA SPESE",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa corrente",
+   "label_en": "Net change in current expenditure",
+   "balance": "SNF",
+   "year": 2027,
+   "value": 10600.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- variazione netta spesa corrente",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa corrente",
+   "label_en": "Net change in current expenditure",
+   "balance": "SNF",
+   "year": 2028,
+   "value": 10391.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- variazione netta spesa corrente",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa corrente",
+   "label_en": "Net change in current expenditure",
+   "balance": "SNF",
+   "year": 2029,
+   "value": 9888.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- variazione netta spesa corrente",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa capitale",
+   "label_en": "Net change in capital expenditure",
+   "balance": "SNF",
+   "year": 2027,
+   "value": -12092.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- variazione netta spesa capitale",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa capitale",
+   "label_en": "Net change in capital expenditure",
+   "balance": "SNF",
+   "year": 2028,
+   "value": 12395.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- variazione netta spesa capitale",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Variazione netta spesa capitale",
+   "label_en": "Net change in capital expenditure",
+   "balance": "SNF",
+   "year": 2029,
+   "value": 2679.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "- variazione netta spesa capitale",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Totale manovra",
+   "label_en": "Total package",
+   "balance": "SNF",
+   "year": 2027,
+   "value": 3164.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "TOTALE MANOVRA",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Totale manovra",
+   "label_en": "Total package",
+   "balance": "SNF",
+   "year": 2028,
+   "value": -19820.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "TOTALE MANOVRA",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Totale manovra",
+   "label_en": "Total package",
+   "balance": "SNF",
+   "year": 2029,
+   "value": -7747.0,
+   "src": "S5",
+   "table": "Tabella 2.1-3",
+   "page": 25,
+   "line_key": "TOTALE MANOVRA",
+   "perimeter": "manovra"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Entrate (E)",
+   "label_en": "Revenue (E)",
+   "balance": "SNF",
+   "year": 2027,
+   "value": 708.2,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Entrate E",
+   "perimeter": "rows",
+   "component": "E"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Entrate (E)",
+   "label_en": "Revenue (E)",
+   "balance": "SNF",
+   "year": 2028,
+   "value": 575.5,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Entrate E",
+   "perimeter": "rows",
+   "component": "E"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Entrate (E)",
+   "label_en": "Revenue (E)",
+   "balance": "SNF",
+   "year": 2029,
+   "value": 1940.0,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Entrate E",
+   "perimeter": "rows",
+   "component": "E"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Entrate (E)",
+   "label_en": "Revenue (E)",
+   "balance": "FAB",
+   "year": 2027,
+   "value": 4049.5,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Entrate E",
+   "perimeter": "rows",
+   "component": "E"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Entrate (E)",
+   "label_en": "Revenue (E)",
+   "balance": "FAB",
+   "year": 2028,
+   "value": 1050.3,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Entrate E",
+   "perimeter": "rows",
+   "component": "E"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Entrate (E)",
+   "label_en": "Revenue (E)",
+   "balance": "FAB",
+   "year": 2029,
+   "value": 3568.5,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Entrate E",
+   "perimeter": "rows",
+   "component": "E"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Entrate (E)",
+   "label_en": "Revenue (E)",
+   "balance": "IN",
+   "year": 2027,
+   "value": 4077.9,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Entrate E",
+   "perimeter": "rows",
+   "component": "E"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Entrate (E)",
+   "label_en": "Revenue (E)",
+   "balance": "IN",
+   "year": 2028,
+   "value": 1515.4,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Entrate E",
+   "perimeter": "rows",
+   "component": "E"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Entrate (E)",
+   "label_en": "Revenue (E)",
+   "balance": "IN",
+   "year": 2029,
+   "value": 3945.6,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Entrate E",
+   "perimeter": "rows",
+   "component": "E"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Spese (S), al netto degli interessi passivi",
+   "label_en": "Expenditure (S), net of interest",
+   "balance": "SNF",
+   "year": 2027,
+   "value": -6888.4,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Spese S",
+   "perimeter": "rows",
+   "component": "S"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Spese (S), al netto degli interessi passivi",
+   "label_en": "Expenditure (S), net of interest",
+   "balance": "SNF",
+   "year": 2028,
+   "value": 16864.4,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Spese S",
+   "perimeter": "rows",
+   "component": "S"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Spese (S), al netto degli interessi passivi",
+   "label_en": "Expenditure (S), net of interest",
+   "balance": "SNF",
+   "year": 2029,
+   "value": 9252.7,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Spese S",
+   "perimeter": "rows",
+   "component": "S"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Spese (S), al netto degli interessi passivi",
+   "label_en": "Expenditure (S), net of interest",
+   "balance": "FAB",
+   "year": 2027,
+   "value": -5139.5,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Spese S",
+   "perimeter": "rows",
+   "component": "S"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Spese (S), al netto degli interessi passivi",
+   "label_en": "Expenditure (S), net of interest",
+   "balance": "FAB",
+   "year": 2028,
+   "value": 15381.3,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Spese S",
+   "perimeter": "rows",
+   "component": "S"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Spese (S), al netto degli interessi passivi",
+   "label_en": "Expenditure (S), net of interest",
+   "balance": "FAB",
+   "year": 2029,
+   "value": 10775.6,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Spese S",
+   "perimeter": "rows",
+   "component": "S"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Spese (S), al netto degli interessi passivi",
+   "label_en": "Expenditure (S), net of interest",
+   "balance": "IN",
+   "year": 2027,
+   "value": 13640.2,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Spese S",
+   "perimeter": "rows",
+   "component": "S"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Spese (S), al netto degli interessi passivi",
+   "label_en": "Expenditure (S), net of interest",
+   "balance": "IN",
+   "year": 2028,
+   "value": 13755.1,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Spese S",
+   "perimeter": "rows",
+   "component": "S"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Spese (S), al netto degli interessi passivi",
+   "label_en": "Expenditure (S), net of interest",
+   "balance": "IN",
+   "year": 2029,
+   "value": 8868.6,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "Spese S",
+   "perimeter": "rows",
+   "component": "S"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Saldo (Sezione I)",
+   "label_en": "Balance (Section I)",
+   "balance": "SNF",
+   "year": 2027,
+   "value": 7596.7,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "SALDO (Sezione I)",
+   "perimeter": "rows",
+   "component": "net"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Saldo (Sezione I)",
+   "label_en": "Balance (Section I)",
+   "balance": "SNF",
+   "year": 2028,
+   "value": -16288.9,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "SALDO (Sezione I)",
+   "perimeter": "rows",
+   "component": "net"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Saldo (Sezione I)",
+   "label_en": "Balance (Section I)",
+   "balance": "SNF",
+   "year": 2029,
+   "value": -7312.6,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "SALDO (Sezione I)",
+   "perimeter": "rows",
+   "component": "net"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Saldo (Sezione I)",
+   "label_en": "Balance (Section I)",
+   "balance": "FAB",
+   "year": 2027,
+   "value": 9189.0,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "SALDO (Sezione I)",
+   "perimeter": "rows",
+   "component": "net"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Saldo (Sezione I)",
+   "label_en": "Balance (Section I)",
+   "balance": "FAB",
+   "year": 2028,
+   "value": -14331.0,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "SALDO (Sezione I)",
+   "perimeter": "rows",
+   "component": "net"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Saldo (Sezione I)",
+   "label_en": "Balance (Section I)",
+   "balance": "FAB",
+   "year": 2029,
+   "value": -7207.1,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "SALDO (Sezione I)",
+   "perimeter": "rows",
+   "component": "net"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Saldo (Sezione I)",
+   "label_en": "Balance (Section I)",
+   "balance": "IN",
+   "year": 2027,
+   "value": -9562.3,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "SALDO (Sezione I)",
+   "perimeter": "rows",
+   "component": "net"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Saldo (Sezione I)",
+   "label_en": "Balance (Section I)",
+   "balance": "IN",
+   "year": 2028,
+   "value": -12239.7,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "SALDO (Sezione I)",
+   "perimeter": "rows",
+   "component": "net"
+  },
+  {
+   "law_id": "lb-2027",
+   "label_it": "Saldo (Sezione I)",
+   "label_en": "Balance (Section I)",
+   "balance": "IN",
+   "year": 2029,
+   "value": -4923.0,
+   "src": "S3",
+   "table": "Prospetto riepilogativo, blocco di chiusura",
+   "page": 464,
+   "line_key": "SALDO (Sezione I)",
+   "perimeter": "rows",
+   "component": "net"
+  }
+ ],
  "orientation": {
   "status": "not started"
  },
@@ -25226,7 +27933,7 @@
   {
    "id": "U001",
    "stage": "b",
-   "text": "Nessuna legenda esplicita per i codici E/S (E,S) e Natura (T,C,K,CO,EXT,TC) e' stata trovata nelle pagine 417-473 del documento (ne' altrove nelle pagine immediatamente seguenti la tabella). I codici letterali sono stati registrati verbatim nel campo 'note' di ciascuna fiscal_row senza alcuna interpretazione aggiuntiva.",
+   "text": "Nessuna legenda esplicita per i codici E/S (E,S) e Natura (T,C,K,CO,EXT,TC) e' stata trovata nelle pagine 417-473 del documento (ne' altrove nelle pagine immediatamente seguenti la tabella). I codici letterali sono stati registrati verbatim nel campo 'note' di ciascuna fiscal_row senza alcuna interpretazione aggiuntiva. [28/11/2026: the sign meaning of E and S is now established (see U034); the codes EXT and TC (E rows only) remain undecoded and do not affect the sign rule.]",
    "raised": "23/11/2026",
    "resolved": null,
    "resolution": null
@@ -25492,8 +28199,8 @@
    "stage": "b2",
    "text": "Sign of expenditure rows in the SNF column (batch 2 verifier, summary table pp. 411-428): adding the rows of a measure gives wrong SNF totals for M018, M021 (wrong sign), M022 and M023, and shows the cost of M024 as positive; subtracting the spending rows matches the official figures and explains the M002 and M014 anomalies (batch 1). The convention must be settled under U001 before the Fiscal_effects export; values are stored as printed and nothing has been altered.",
    "raised": "23/11/2026",
-   "resolved": null,
-   "resolution": null
+   "resolved": "28/11/2026",
+   "resolution": "Rule fixed for SNF, FAB and IN: effect on the balance = sum of E rows minus sum of S rows (S subtracted, all others added as printed). Proven by the prospetto closing block (SALDO Sezione I = Entrate - Spese, 9/9 balance-years, max deviation 0.1-0.3), by Allegato Tab. 2.1-1/2/3/4 and by the RT/VQ article by article: MATCH 126/126 comparable cells, 14 of 15 measures (M020 not comparable: RT table absent from the text sources). F0030 is expenditure in all three balances (A4-p2, RT p. 221). See work/signs/sign_rule_check.md."
   },
   {
    "id": "U035",
@@ -25620,6 +28327,150 @@
    "stage": "legal_history",
    "text": "[Legal history, M012] Articles 11 and 18 of the bill refer to each other: Art. 11(1)(b) refers to art. 362-bis inserted by Art. 18, and Art. 18 refers to Chapter I of Part IV as amended by Art. 11(1)(a) and (c). The Part IV structure shown for M012 follows the text of AC 3174-bis and needs a second pass when Art. 11 is covered.",
    "raised": "24/11/2026",
+   "resolved": null,
+   "resolution": null
+  },
+  {
+   "id": "MN01",
+   "stage": "ministry",
+   "text": "Tomo II Section I amounts were read from the plain-text extraction of AC 3174-bis Tomo II (AC3174bis_tomo2_stati_previsione.txt), in which the column layout of the stati di previsione is lost. The figures cited for M001 (pp. 105-106: 200.000.000 in 2028 and 2029, programme 19.1), M002 (p. 68: 2.416.200.000 and 2.438.800.000 in 2028-2029, azione 'Interventi di settore a favore delle Regioni') and M024 (p. 93: 1.400.000.000 and 500.000.000, azione 'Agevolazioni fiscali a favore di particolari aree territoriali') were assigned to years and columns by arithmetic (legislazione vigente + Sezione I = integrato), not read from the table grid. For M024 the AP0243 dossier (p. 147, cap. 7800) confirms the reading; for M001 and M002 the PDF pages should be checked. The primary of M001 also rests on RI p. 85 and VQ I p. 8, and that of M002 on A3-p8, so neither depends on this reading alone.",
+   "raised": "28/11/2026",
+   "resolved": null,
+   "resolution": null
+  },
+  {
+   "id": "MN02",
+   "stage": "ministry",
+   "text": "M002: the appropriation of the contribution for large families (A3-p14, EUR 18,342,000 a year from 2027) was not found in Tomo II (the amount does not appear on its own in any stato di previsione); it may sit with MIT, Labour (transfer to INPS) or MEF. It does not affect the primary, which rests on A3-p8. The MEF Section I amounts on Tomo II p. 68 exceed the A3-p8 transfers for 2028 and 2029 by EUR 100 million a year, consistent with F0386 (Article 119(1)(b), fund for the regional IRPEF co-participation), not verified.",
+   "raised": "28/11/2026",
+   "resolved": null,
+   "resolution": null
+  },
+  {
+   "id": "MN03",
+   "stage": "ministry",
+   "text": "Ten measures (M009, M010, M012, M014, M017, M018, M020, M021, M022, M023) are State tax measures that name no ministry or implementing body and allocate no resources. MEF was assigned with basis competence_inferred (rule 3: the tax administration maps to MEF), grounded in the tax acts amended and in the MEF stato di previsione, which finances the regulation of the tax system (programme 29.1) and the assessment activity of the Agenzia delle entrate (programme 29.10) (Tomo II pp. 27-28 and 52). The bill text does not itself state the MEF-Agenzia delle entrate relationship. Confidence is therefore capped at medium; a project convention (for example: State tax measures -> MIN01, competence_inferred, unless a ministry is named) would make the treatment explicit for the remaining articles.",
+   "raised": "28/11/2026",
+   "resolved": null,
+   "resolution": null
+  },
+  {
+   "id": "MN04",
+   "stage": "ministry",
+   "text": "IRAP measures (M014, paragraphs 1-2 and 5; M017; M021): IRAP revenue accrues to the regions (AP0243 pp. 21 and 43) and the regions may vary the base rates (pp. 40 and 45). The articles change State-law parameters of d.lgs. 446/1997 and the summary table records SNF counterparts on the State expenditure side (F0116, F0122, F0125, F0127). Competence was assigned to MEF at State level; the regions, outside the 15, are not recorded in the ministry fields.",
+   "raised": "28/11/2026",
+   "resolved": null,
+   "resolution": null
+  },
+  {
+   "id": "MN05",
+   "stage": "ministry",
+   "text": "M021: A21-p4 bans passing the higher IRAP on to prices, tariffs and charges but names no authority to enforce it; neither the RT (p. 245), nor the VQ (vol. I p. 128), nor AP0243 (pp. 39 and 42) identifies one. No secondary ministry was recorded; to be revisited if the Government or an amendment assigns enforcement (for example to MASE or to an energy regulator).",
+   "raised": "28/11/2026",
+   "resolved": null,
+   "resolution": null
+  },
+  {
+   "id": "MN06",
+   "stage": "ministry",
+   "text": "M024: the ZES unica credit is regulated by decree of the Minister for European Affairs, the South, Cohesion Policy and the PNRR (DM 17 May 2024, VQ II p. 32), who has no stato di previsione among the 15. MEF was assigned because the appropriation (cap. 7800) sits in its stato di previsione (funded_in_state_budget). Rule 3 presumes a supervising ministry, which ministers without portfolio and the Presidency of the Council do not have: a project convention is needed for such measures, in particular where no stato di previsione of the 15 holds the funds.",
+   "raised": "28/11/2026",
+   "resolved": null,
+   "resolution": null
+  },
+  {
+   "id": "MN07",
+   "stage": "ministry",
+   "text": "M004: (i) MEF is named only in new Article 360-ter (Ecobonus); for the Sismabonus (360-bis) and the Bonus casa (360-quater) its competence follows from the tax nature of the deduction. A strict reading would give basis competence_inferred, with the same primary and confidence. (ii) The roles of MIMIT, MIT and MASE (decrees on ENEA controls, technical requirements and seismic classification, Articles 360-bis(8), 360-ter(9) and (11)) are re-enacted from existing law according to the VQ (vol. I p. 24); they were listed as secondary because the bill text assigns them.",
+   "raised": "28/11/2026",
+   "resolved": null,
+   "resolution": null
+  },
+  {
+   "id": "MN08",
+   "stage": "ministry",
+   "text": "M023: the VQ refers to an interministerial decree of 25 June 2024 implementing the original relief (Article 4 of d.lgs. 216/2023) without naming the ministries (vol. I p. 230). A Labour role cannot be grounded in the sources; MIN03 was not listed as secondary.",
+   "raised": "28/11/2026",
+   "resolved": null,
+   "resolution": null
+  },
+  {
+   "id": "MN09",
+   "stage": "ministry",
+   "text": "Ministry list check: the index of AC 3174-bis Tomo II (AC3174bis_tomo2_stati_previsione.txt, lines 27-51) lists the same 15 stati di previsione (Tabelle n. 2-16) with the same titles as reference.json ministries MIN01-MIN15; the check left open in ministries_note and in STATUS.md (23/11/2026) can be closed.",
+   "raised": "28/11/2026",
+   "resolved": "28/11/2026",
+   "resolution": "Titles compared automatically, 15 of 15 identical; no change to reference.json is needed."
+  },
+  {
+   "id": "MN10",
+   "stage": "ministry",
+   "text": "Bodies outside the 15 with roles in these measures - INPS (A3-p12), the PRA operator (A3-p6), the regions and autonomous provinces (A3-p7, A3-p8; IRAP), ENEA (A4-p1, Article 360-ter(9)-(11)) and the Agenzia delle entrate (M024, VQ II p. 32) - do not determine any primary and were not mapped to ministries under rule 3; their supervising ministries are not stated in the sources used. If the reader is to show non-ministerial implementers, a separate field would be needed.",
+   "raised": "28/11/2026",
+   "resolved": null,
+   "resolution": null
+  },
+  {
+   "id": "MN101",
+   "stage": "ministry",
+   "text": "[A7] M001: the sources consulted (bill, RT p. 213, VQ vol. I pp. 8-12) do not name the manager of the first-home guarantee fund. Basis funded_in_state_budget was used because the VQ places the fund at the MEF and Tomo II shows the 2028-2029 increase in MEF's budget. If the fund's manager is treated as an implementing body outside the 15 (rule 3), the basis becomes competence_inferred; the ministry (MEF) does not change.",
+   "raised": "28/11/2026",
+   "resolved": null,
+   "resolution": null
+  },
+  {
+   "id": "MN102",
+   "stage": "ministry",
+   "text": "[A7] M002: the stato di previsione of the EUR 18.342 million spending authorisation for the large-family contribution (A3-p14) was not identified in Tomo II (no matching amount in Tabelle 2, 4 or 10). It does not affect the primary, which is decided by paragraphs 1-9.",
+   "raised": "28/11/2026",
+   "resolved": null,
+   "resolution": null
+  },
+  {
+   "id": "MN103",
+   "stage": "ministry",
+   "text": "[A7] Threshold for secondary roles: MASE in M004 (Art. 360-ter(11)) and Labour in M002 (A3-p13) are listed only for concurring ('di concerto') roles. If a concerto role is not a 'real role', remove MIN08 from M004 and MIN03 from M002. In M004 a case for MIMIT as primary rests on its technical and control roles on the Ecobonus and on the appliances fund; the MEF was preferred because paragraph 1 consists of IRPEF deductions carrying almost all the effects.",
+   "raised": "28/11/2026",
+   "resolved": null,
+   "resolution": null
+  },
+  {
+   "id": "MN104",
+   "stage": "ministry",
+   "text": "[A7] Tax measures M009, M010, M012, M014, M017, M018, M020, M021, M022 and M023: no ministry is named in the provisions, the RT or the VQ. The MEF is inferred from the tax acts amended (TUIR, Legislative Decree 117/2026; Legislative Decree 446/1997; Legislative Decree 174/2024; Legislative Decree 33/2025) and from the MEF programmes for the tax system and the Agenzia delle entrate in Tomo II (Tabella 2, pp. 27-28 and 52). The general statutory attribution of fiscal policy to the MEF in the act on the organisation of ministries (Legislative Decree 300/1999) is not among the sources provided and was not checked here.",
+   "raised": "28/11/2026",
+   "resolved": null,
+   "resolution": null
+  },
+  {
+   "id": "MN105",
+   "stage": "ministry",
+   "text": "[A7] M021: Article 21(4) bans passing the higher IRAP on to customers but names no supervising or sanctioning body (bill text; RT p. 245; VQ vol. I p. 128; AP0243 pp. 39 and 42). The VQ (p. 131) asks the Government to confirm whether the revenue of 2 of the 5 points remains destined, under DL 21/2026 Article 3(3), to reducing general system charges. Neither point assigns a role to a ministry in Article 21; secondary left empty.",
+   "raised": "28/11/2026",
+   "resolved": null,
+   "resolution": null
+  },
+  {
+   "id": "MN106",
+   "stage": "ministry",
+   "text": "[A7] M024: rule 3 (bodies outside the 15, basis competence_inferred) and the funded_in_state_budget definition both apply: the sources name the Minister for European Affairs, the South, Cohesion Policy and the PNRR and the Agenzia delle entrate (VQ vol. II, p. 32), while the additional resources sit in MEF chapter 7800 (AP0243 p. 147). funded_in_state_budget was recorded as the more specific basis, consistently with M001; reviewer to decide the precedence. The ministry (MEF) does not change.",
+   "raised": "28/11/2026",
+   "resolved": null,
+   "resolution": null
+  },
+  {
+   "id": "MN107",
+   "stage": "ministry",
+   "text": "[A7] M023: Article 43 sits in Title III (labour) and pursues employment objectives. Labour was considered and rejected because the instrument is an income-tax deduction and no role is assigned to it; reviewer to confirm that the thematic placement should not drive the ministry.",
+   "raised": "28/11/2026",
+   "resolved": null,
+   "resolution": null
+  },
+  {
+   "id": "MN108",
+   "stage": "ministry",
+   "text": "[A7] Tomo II (stati di previsione) is a column-scrambled text extraction. The readings used for M001 (Tabella 2, pp. 105-106), M002 (pp. 68 and 184) and M024 (p. 93) rest on matching the measures' amounts (for M002, the sum with Article 119(1)); only M024 is also confirmed in prose by a dossier (AP0243 p. 147). RT and Tomo II pages follow the '– n –' marker that closes each page in the extraction; line numbers refer to the files in /home/claude/src_work.",
+   "raised": "28/11/2026",
    "resolved": null,
    "resolution": null
   }
